@@ -1,8 +1,10 @@
 #!/bin/bash
 
 #SBATCH -N 1
-#SBATCH -c 1
-#SBATCH --mem=2000
+#SBATCH -c 8
+#SBATCH -p "huce_cascade,seas_compute"
+#SBATCH -t "4-0:00"
+#SBATCH --mem=32000
 #SBATCH -o "imi_output.log"
 
 # This script will run the Integrated Methane Inversion (IMI) with GEOS-Chem.

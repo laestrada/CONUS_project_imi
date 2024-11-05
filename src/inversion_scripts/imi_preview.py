@@ -590,17 +590,6 @@ def estimate_averaging_kernel(
     def process(i):
         mask = state_vector_labels == i
 
-        # Following eqn. 11 of Nesser et al., 2021 we increase the mask
-        # size by adding concentric rings to mimic transport/diffusion
-        # when counting observations. We use 2 concentric rings based on
-        # empirical evidence -- Nesser et al used 3.
-        structure = np.ones((5, 5))
-        buffered_mask = binary_dilation(mask, structure=structure)
-        buffered_mask = xr.DataArray(
-            buffered_mask,
-            dims=state_vector_labels.dims,
-            coords=state_vector_labels.coords,
-        )
 
         # prior emissions for each element (in Tg/y)
         emissions_temp = sum_total_emissions(prior, areas, mask)
@@ -610,13 +599,28 @@ def estimate_averaging_kernel(
         L_temp = L_native * size_temp
         # append the number of obs in each element
         num_obs_temp = np.nansum(
-            daily_observation_counts["obs_count"].where(buffered_mask).values
+            daily_observation_counts["obs_count"].where(mask).values
         )
+        
+        # Following eqn. 11 of Nesser et al., 2021 we increase the mask
+        # size by adding concentric rings to mimic transport/diffusion
+        # when counting observations. We use 2 concentric rings based on
+        # empirical evidence
+        structure = np.ones((5, 5))
+        buffered_mask = binary_dilation(mask, structure=structure)
+        buffered_mask = xr.DataArray(
+            buffered_mask,
+            dims=state_vector_labels.dims,
+            coords=state_vector_labels.coords,
+        )
+        num_obs_sensi = np.nansum(
+            daily_observation_counts["obs_count"].where(buffered_mask).values
+        )/5
         # append the number of successful obs days
         n_success_obs_days = np.nansum(
             daily_observation_counts["superobs_count"].where(buffered_mask).values
-        ).item()
-        return emissions_temp, L_temp, size_temp, num_obs_temp, n_success_obs_days
+        ).item()/5
+        return emissions_temp, L_temp, size_temp, num_obs_temp, num_obs_sensi, n_success_obs_days
 
     # in parallel, create lists of emissions, number of observations,
     # and rough length scale for each cluster element in ROI
@@ -625,7 +629,7 @@ def estimate_averaging_kernel(
     )
 
     # unpack list of tuples into individual lists
-    emissions, L, num_native_elements, num_obs, m_superi = [
+    emissions, L, num_native_elements, num_obs, num_obs_sensi, m_superi = [
         list(item) for item in zip(*result)
     ]
 
@@ -661,7 +665,7 @@ def estimate_averaging_kernel(
             )
         # average number of successful observation days in each inversion period
         m_superi = m_superi / n_periods
-        n_obs_per_period = np.round(num_obs / n_periods)
+        n_obs_per_period = np.round(num_obs_sensi / n_periods)
         outstring2 = f"Found {int(np.sum(n_obs_per_period))} observations in the region of interest per inversion period, for {int(n_periods)} period(s)"
 
     print("\n" + outstring2)
@@ -687,7 +691,7 @@ def estimate_averaging_kernel(
     # Calculate superobservation error to use in averaging kernel sensitivity equation
     # from P observations per grid cell = number of observations per grid cell / number of super-observations
     # P is number of observations per grid cell (native state vector element)
-    P = np.array(num_obs) / m_superi
+    P = np.array(num_obs_sensi) / m_superi
     P = np.nan_to_num(P)  # replace nan with 0
     s_superO_1 = calculate_superobservation_error(
         sO, 1
@@ -712,7 +716,13 @@ def estimate_averaging_kernel(
 
     # Places with 0 superobs should be 0
     a = np.where(np.equal(m_superi, 0), float(0), a)
-
+    
+    # Applied to account for using multiple years of observations
+    # in state vector generation. Using expected DOFS of 1000 based 
+    # on DOFS for just 2019 observations 
+    # yr_scaler = 1200 / np.sum(a)
+    # a = a * yr_scaler
+    
     outstring3 = f"k = {np.round(k,5)} kg-1 m2 s"
     outstring4 = f"a = {np.round(a,5)} \n"
     outstring5 = f"expectedDOFS: {np.round(sum(a),5)}"

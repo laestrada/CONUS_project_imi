@@ -73,7 +73,8 @@ setup_template() {
 
     # Modify geoschem_config.yml based on settings in config.yml
     sed -i -e "s:20190101:${StartDate}:g" \
-        -e "s:20190201:${EndDate}:g" geoschem_config.yml
+        -e "s:20190201:${EndDate}:g" \
+        -e "s/transport_timestep_in_s.*/transport_timestep_in_s: 150/g" geoschem_config.yml
 
     if "$isRegional"; then
         # Adjust lat/lon bounds because GEOS-Chem defines the domain

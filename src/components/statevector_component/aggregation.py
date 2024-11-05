@@ -279,7 +279,7 @@ def force_native_res_pixels(config, clusters, sensitivities):
     return sensitivities
 
 
-def get_country_centroids(grid_data, valid_indices):
+def get_country_centroids(grid_data, valid_indices, cluster_by_state=True):
     """
     Description:
         Gets the centroid lat/lon of the country containing the grid cell for
@@ -328,7 +328,31 @@ def get_country_centroids(grid_data, valid_indices):
     )
 
     # geodataframe of countries of the world
-    gdf_world = gpd.read_file(gpd.datasets.get_path("naturalearth_lowres"))
+    if cluster_by_state == False:
+        gdf_world = gpd.read_file(gpd.datasets.get_path("naturalearth_lowres"))
+    else:
+        # get geodataframe of countries of the world, filter to just Mexico and canada
+        # then concatenate this with geodataframe of the US states (stored locally)
+        world = gpd.read_file(gpd.datasets.get_path("naturalearth_lowres"))
+        filtered_gdf = world.loc[world["name"].isin(["Mexico", "Canada"])]
+        filtered_gdf = filtered_gdf[["name", "geometry"]]
+
+        shapefile_path = "/n/home03/lestrada/imi_lfs/multi_year_CONUS/native_state_vector_creation/original_shapefile/cb_2021_us_state_20m.shp"
+        # check if the file exists
+        try:
+            with open(shapefile_path) as f:
+                pass
+        except IOError as e:
+            print(
+                "Shapefile does not exist download it from https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_state_20m.zip"
+            )
+            sys.exit(1)
+
+        gdf_states = gpd.read_file(shapefile_path)
+        gdf_states = gdf_states.rename(columns={"NAME": "name"})
+        gdf_states = gdf_states[["name", "geometry"]]
+        states_transformed = gdf_states.to_crs(filtered_gdf.crs)
+        gdf_world = pd.concat([states_transformed, filtered_gdf], ignore_index=True)
 
     # put geometry onto projection
     # Robinson is not best but need one that will be reasonably valid wherever you are on the globe

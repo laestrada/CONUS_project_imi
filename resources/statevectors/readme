@@ -1,3 +1,11 @@
 Directory to store custom state vector files.
 State vector files can be stored anywhere and pointed to in config.yml.
 This directory is just for convenience.
+
+CONUS_clustered2600_StateVector.nc is a state vector generated with the config_CONUS_clustering_2600.yml file. 
+It was generated using the IMI standard clustering algorithm with the following modifications:
+- 300 Buffer elements
+- 2600 ROI state vector elements
+- Using water observations for the estimated averaging kernel calculation
+- Modified to cluster by state, so clusters do not cross state lines
+- The average number of observations/superobservations for each year in the 2019-2023 inclusive time frame is used for avkernel calculation
