@@ -1,6 +1,6 @@
 """
 Description: Calculate the perturbations for each state vector element and update the perturbation files.
-Usage: python make_perturbation_sf.py <config.yml> <period_number>
+Usage: python make_perturbation_sf.py <config.yml> <period_number> <perturb_value>
 Note: period_number is the kalman filter period number for which to calculate the perturbations.
       If not using a kalman filter, set period_number to 1.
 """
@@ -129,6 +129,7 @@ def calculate_sfs(state_vector, emis_prior, target_emission=1e-8, prior_sf=None)
     perturbation_dict = {
         "effective_pert_sf": effective_pert_sf,
         "jacobian_pert_sf": jacobian_pert_sf,
+        "target_emission": target_emission,
     }
 
     return perturbation_dict
@@ -138,6 +139,10 @@ def make_perturbation_sf(config, period_number, perturb_value=1e-8):
     """
     Calculate the perturbations for each state vector element and update the perturbation files.
     Write out an archive of the flat scale factors for later use in sensitivity calculations.
+    Args:
+        config            [dict] : dictionary of configuration settings
+        period_number      [int] : the period number for which to calculate the perturbations
+        perturb_value    [float] : the target emission value to perturb each state vector element by
     """
     # make base directory if not already present
     base_directory = os.path.expandvars(
@@ -152,7 +157,7 @@ def make_perturbation_sf(config, period_number, perturb_value=1e-8):
     jacobian_dir = os.path.join(base_directory, "jacobian_runs")
 
     # find the hemco emissions file for the period
-    prior_cache = os.path.join(base_directory, "prior_run/OutputDir")
+    prior_cache = os.path.join(base_directory, "hemco_prior_emis/OutputDir")
     if config["KalmanMode"]:
         hemco_emis = get_period_mean_emissions(
             prior_cache, period_number, os.path.join(base_directory, "periods.csv")
