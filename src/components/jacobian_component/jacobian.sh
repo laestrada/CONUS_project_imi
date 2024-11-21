@@ -170,9 +170,12 @@ create_simulation_dir() {
         fi
     # For all other runs, just disable Restarts
     else
-        if "$HourlyCH4"; then
-            sed -i -e 's/'\''Restart/#'\''Restart/g' HISTORY.rc
-        fi
+        # enable monthly restarts in case simulations fail
+        sed -i -e "s/Restart.frequency:          'End'/Restart.frequency:          00000100 000000/g" \
+               -e "s/Restart.duration:           'End'/Restart.frequency:          00000100 000000/g" HISTORY.rc
+        # if "$HourlyCH4"; then
+        #     sed -i -e 's/'\''Restart/#'\''Restart/g' HISTORY.rc
+        # fi
     fi
 
     # for background simulation, disable the emissions
