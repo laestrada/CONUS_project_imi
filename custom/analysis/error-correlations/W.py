@@ -2,10 +2,14 @@ import xarray as xr
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.patches import Ellipse
 import shapefile
-import geopandas as gpd
 from shapely.geometry import Polygon, MultiPolygon
 from src.inversion_scripts.utils import get_mean_emissions
+
+import warnings
+warnings.filterwarnings("ignore", category=FutureWarning)
+
 
 def clusters_2d_to_1d(clusters, data, fill_value=0):
     '''
@@ -103,8 +107,30 @@ def grid_shape_overlap(clusters, x, y, name=None):
 
     return mask
 
+def aggregate_matrix(statevector, emissions, n_elements):
+    '''
+    Aggregate all emissions, aggregate global OH, and generate W matrix
+    '''
+    cols = ['Emissions', 'OH']
+    W_agg = pd.DataFrame(0, index=range(n_elements + 2), columns=cols)
 
-def sectoral_matrix(statevector, emissions):
+    emissions_copy = emissions.copy()
+
+    # Fill first column with prior emissions
+    emis_copy = emissions_copy['EmisCH4_Total'].squeeze()
+    emis_copy *= emissions_copy['AREA']
+
+    emis_copy = clusters_2d_to_1d(statevector, emis_copy)
+
+    W_agg['Emissions'][:len(emis_copy)] = emis_copy
+
+    # Fill second column with 1 (OH prior) in last two rows. Everywhere else is 0 by default
+    W_agg['OH'].iloc[-2:] = 1
+
+    return W_agg
+
+
+def sectoral_matrix(statevector, emissions, n_elements, include_oh=False):
     '''
     Group emissions by sector and generate W matrix
     '''
@@ -119,9 +145,21 @@ def sectoral_matrix(statevector, emissions):
 
         W[s] = emis
 
-    return W
+    if include_oh:
+        W_withOH = pd.DataFrame(0, index=range(n_elements + 2), columns=range(len(sectors) + 2))
+        W_withOH.iloc[:n_elements, :len(sectors)] = W # populate with emissions W
 
-def regional_matrix(statevector, emissions, regions, w_mask):
+        # Set the last two diagonal elements to 1 for hemispheric OH (because prior scaling factor is 1)
+        W_withOH.iloc[4111, len(sectors)] = 1  # N. Hemisphere OH
+        W_withOH.iloc[4112, len(sectors)+1] = 1  # S. Hemisphere OH
+
+        W_withOH.columns = list(W.columns) + ["NH OH", "SH OH"]
+
+        return W_withOH
+    else: 
+        return W
+
+def regional_matrix(statevector, emissions, n_elements, regions, w_mask, include_oh=False):
     '''
     Group emissions by custom region/continent and generate W matrix
     '''
@@ -131,7 +169,7 @@ def regional_matrix(statevector, emissions, regions, w_mask):
             x = [i[0] for i in shape.shape.points[:]]
             y = [i[1] for i in shape.shape.points[:]]
             # populate with fractional overlaps for grid cells in statevector that overlap with polygon of region boundaries
-            w_mask[shape.record[1]] = grid_shape_overlap(statevector, x, y, shape.record[1]) 
+            w_mask[shape.record[1]] = grid_shape_overlap(statevector, x, y, shape.record[1])
 
     for r in w_mask.columns:
         emis = emissions['EmisCH4_Total'].squeeze() * emissions['AREA']
@@ -140,7 +178,19 @@ def regional_matrix(statevector, emissions, regions, w_mask):
 
     w_mask = w_mask.rename(columns={'United States of America': 'USA'})
 
-    return w_mask
+    if include_oh:
+        W_withOH = pd.DataFrame(0, index=range(n_elements + 2), columns=range(len(w_mask.columns) + 2))
+        W_withOH.iloc[:n_elements, :len(w_mask.columns)] = w_mask # populate with emissions W
+
+        # Set the last two diagonal elements to 1 for hemispheric OH (because prior scaling factor is 1)
+        W_withOH.iloc[4111, len(w_mask.columns)] = 1  # N. Hemisphere OH
+        W_withOH.iloc[4112, len(w_mask.columns)+1] = 1  # S. Hemisphere OH
+
+        W_withOH.columns = list(w_mask.columns) + ["NH OH", "SH OH"]
+
+        return W_withOH
+    else:
+        return w_mask
 
 
 def source_attribution(w, xhat, shat=None, a=None):
@@ -180,8 +230,6 @@ def source_attribution(w, xhat, shat=None, a=None):
 
 def analyze_OH(data_dir):
     '''Analyze posterior OH statistics'''
-    # currently no option for KF
-
     inversion_result = xr.load_dataset(f'{data_dir}/inversion/inversion_result.nc')
     # Keep only OH elements for analysis
     xhat_OH = inversion_result["xhat"][-2:].to_numpy()
@@ -191,25 +239,71 @@ def analyze_OH(data_dir):
     return xhat_OH, S_post_OH, A_OH
 
 
-def plot_correlation(w_matrix, kf=False, name=None):
+def plot_correlation(w_matrix, name=None):
     '''Plot error correlation matrix given W
 
     Args:
         w_matrix: matrix generated from sectoral_matrix() or regional_matrix()
-        kf (bool): if we are in kalman mode (monthly) or annual. Default is annual
         name (str): type of plot to save (sectoral or regional)
     
     '''
 
     w = w_matrix.T
     inversion_result = xr.load_dataset(f'{data_dir}/inversion/inversion_result.nc')
-    # Keep only emission elements for analysis
-    xhat_emissions = inversion_result["xhat"][:-2]
-    S_post = inversion_result["S_post"].isel(nvar1=slice(None,-2), nvar2=slice(None,-2))
-    A = inversion_result["A"].isel(nvar1=slice(None,-2), nvar2=slice(None,-2))
+    # Includes emission elements and OH elements
+    xhat_emissions = inversion_result["xhat"]
+    S_post = inversion_result["S_post"]
+    A = inversion_result["A"]
 
-    _, _, pearson, _ = source_attribution(w, xhat_emissions, S_post, A)
+    _, _, pearson, A_red = source_attribution(w, xhat_emissions, S_post, A)
     cols = pearson.columns.tolist()
+
+    mean = [0, 0]
+
+    def plot_ellipse(corr_matrix, mean, ax, n_std=2.0, **kwargs):
+        """
+        Plot a confidence ellipse based on a Pearson correlation matrix.
+        
+        Args:
+            corr_matrix (2x2 array): Pearson correlation matrix
+            mean (list): [x_mean, y_mean]
+            ax (matplotlib.axes.Axes): Axes to plot the ellipse
+            n_std (float): Number of standard deviations
+            **kwargs: Additional keyword arguments for the ellipse
+        """
+
+        # Eigenvalues and eigenvectors for the correlation matrix
+        eigenvalues, eigenvectors = np.linalg.eigh(corr_matrix)
+        order = eigenvalues.argsort()[::-1]
+        eigenvalues, eigenvectors = eigenvalues[order], eigenvectors[:, order]
+
+        # Compute the ellipse angle and dimensions
+        angle = np.degrees(np.arctan2(*eigenvectors[:, 0][::-1]))
+        width, height = n_std * np.sqrt(eigenvalues)
+
+        # Create the ellipse
+        ellipse = Ellipse(xy=mean, width=width, height=height, angle=angle, **kwargs)
+        ax.add_patch(ellipse)
+        ellipse.set_edgecolor('red')
+        ellipse.set_facecolor('none')
+
+    if name == 'aggregate':
+        # Plot ellipse
+        fig = plt.figure(figsize=(8, 8))
+        plt.rcParams.update({"font.size": 16})
+        ax = fig.add_subplot(111)
+
+        print(f"Pearson's coefficient b/w emissions and OH = {pearson['OH'][0]:.2f}")
+        
+        plot_ellipse(pearson, mean, ax, edgecolor='blue')
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_xlim(-1.25, 1.25)
+        ax.set_ylim(-1.25, 1.25)
+        ax.set_xlabel('Global emissions')
+        ax.set_ylabel('Global OH')
+        plt.tight_layout()
+        plt.savefig(f'error_corr_plots/error_corr_{year}_{name}_ellipse.png')
 
     # Plot posterior error correlation matrix
     fig = plt.figure(figsize=(8, 8))
@@ -225,20 +319,17 @@ def plot_correlation(w_matrix, kf=False, name=None):
     cbar.ax.tick_params()
     plt.tight_layout()
 
-    if kf:
-        plt.savefig(f'error_corr_{year}{i+1:02d}_{name}.png')
-    else:
-        plt.savefig(f'error_corr_{year}_{name}.png')
+    plt.savefig(f'error_corr_plots/error_corr_{year}_{name}.png')
 
 if __name__ == "__main__":
 
-    year = 2020
-    kalman_mode = False
+    year = 2022
     start_date = f"{year}0101"
     end_date = f"{int(year)+1}0101"
     shapefile_path = "shapefiles/merged.shp" # the merged shapefile is created using make_shapefiles.py
 
-    data_dir = f"/n/holyscratch01/jacob_lab/mhe/Global_{year}_annual"
+    data_dir = f"/n/holylfs06/LABS/jacob_lab2/Lab/mhe/Global_{year}_annual"
+    # data_dir = f"/n/holylfs05/LABS/jacob_lab/Users/mhe/Global_{year}_burnin"
     months = [i for i in range(1, 13)]
     emis_files = [f'{data_dir}/hemco_prior_emis/OutputDir/HEMCO_sa_diagnostics.{year}{m:02d}010000.nc'
                 for m in months] # list of emissions for first day in each month
@@ -246,46 +337,44 @@ if __name__ == "__main__":
     sv_path = f"{data_dir}/StateVector.nc"
     sv = xr.open_dataset(sv_path)
     sv = sv.to_dataarray('StateVector')
+    n_elements = int(np.nanmax(sv.values)) # number of emission elements
 
-    if kalman_mode:
-        for i, emis in enumerate(emis_files):
-            ds = xr.load_dataset(emis)
-            # Save W matrix for each month
-            w = sectoral_matrix(sv, ds)
+    ds = get_mean_emissions(start_date, end_date, prior_cache_path)
+    ds.to_netcdf(f"{data_dir}/HEMCO_diagnostics.{year}.nc")
+    # Also check annual mean emissions
+    emissions_in_kg_per_s = ds["EmisCH4_Total"] * ds["AREA"]
+    total = emissions_in_kg_per_s.sum() * 86400 * 365 * 1e-9
+    print(f"Total prior (incl. soil sink): {total.values:.2f} Tg/yr")
 
-            print(f"Monthly total for {year}{i+1:02d}: {w.to_numpy().sum()*86400*31*1e-9} Tg")
-            w.to_csv(f'{data_dir}/w_{year}{i+1:02d}.csv', index=False)
-            plot_correlation(w, kalman_mode)
+    # Save annual mean W sectoral matrix
+    include_oh = True
+    w_sectoral = sectoral_matrix(sv, ds, n_elements, include_oh)
+    w_total = w_sectoral.to_numpy().sum() * 86400 * 365 * 1e-9
+    print(f"Total from sectoral W matrix: {w_total:.2f} Tg/yr") # this should be slightly lower than the total prior from above?
+    # w_sectoral.to_csv(f'{data_dir}/w_{year}_annual_sectors.csv', index=False)
 
+    # Save annual mean W regional matrix
+    regions = shapefile.Reader(shapefile_path, encoding='windows-1252')
+    unique_regions = np.unique([r.record[1] for r in regions.shapeRecords()])
+    w_regions_mask = pd.DataFrame(columns=unique_regions)
+    w_regional = regional_matrix(sv, ds, n_elements, regions, w_regions_mask, include_oh)
+    w_regional.to_csv(f'{data_dir}/w_{year}_annual_regions.csv', index=False)
+    if include_oh:
+        w_total = w_regional.iloc[:-2,:-2].to_numpy().sum() * 86400 *365 * 1e-9
     else:
-        ds = get_mean_emissions(start_date, end_date, prior_cache_path)
-        ds.to_netcdf(f"{data_dir}/HEMCO_diagnostics.{year}.nc")
-        # Also check annual mean emissions
-        emissions_in_kg_per_s = ds["EmisCH4_Total"] * ds["AREA"]
-        total = emissions_in_kg_per_s.sum() * 86400 * 365 * 1e-9
-        print(f"Total prior (incl. soil sink): {total.values:.2f} Tg/yr")
+        w_total = w_regional.to_numpy().sum() * 86400 *365 * 1e-9
+    print(f"Total from regional W matrix: {w_total:.2f} Tg/yr")
 
-        # Save annual mean W sectoral matrix
-        w_sectoral = sectoral_matrix(sv, ds)
-        w_total = w_sectoral.to_numpy().sum() * 86400 * 365 * 1e-9
-        print(f"Total from sectoral W matrix: {w_total:.2f} Tg/yr") # this should be slightly lower than the total prior from above?
-        w_sectoral.to_csv(f'{data_dir}/w_{year}_annual_sectors.csv', index=False)
+    # Construct global emissions and OH aggregate matrix (TODO: bug in aggregate_matrix that inflates values if this is called before regional_matrix)
+    w_aggregate = aggregate_matrix(sv, ds, n_elements)
 
-        # Save annual mean W regional matrix
-        regions = shapefile.Reader(shapefile_path, encoding='windows-1252')
-        unique_regions = np.unique([r.record[1] for r in regions.shapeRecords()])
-        w_regions_mask = pd.DataFrame(columns=unique_regions)
-        w_regional = regional_matrix(sv, ds, regions, w_regions_mask)
-        w_regional.to_csv(f'{data_dir}/w_{year}_annual_regions.csv', index=False)
-        w_total = w_regional.to_numpy().sum() * 86400 * 365 * 1e-9
-        print(f"Total from regional W matrix: {w_total:.2f} Tg/yr")
+    # Plot
+    plot_correlation(w_sectoral, name='sectoral')
+    plot_correlation(w_regional, name='regional')
+    plot_correlation(w_aggregate, name='aggregate')
 
-        # Plot
-        plot_correlation(w_sectoral, kalman_mode, name='sectoral')
-        plot_correlation(w_regional, kalman_mode, name='regional')
-
-        # Print OH statistics
-        xhat_OH, S_post_OH, A_OH = analyze_OH(data_dir)
-        print(f"xhat[OH]: {xhat_OH}")
-        print(f"S_post[OH]: {S_post_OH}")
-        print(f"Trace of A[OH]: {np.trace(A_OH)}")
+    # Print OH statistics
+    xhat_OH, S_post_OH, A_OH = analyze_OH(data_dir)
+    print(f"xhat[OH]: {xhat_OH}")
+    print(f"S_post[OH]: {S_post_OH}")
+    print(f"Trace of A[OH]: {np.trace(A_OH)}")
