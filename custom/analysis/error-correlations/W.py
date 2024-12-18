@@ -1,3 +1,5 @@
+import os
+from datetime import datetime, timedelta
 import xarray as xr
 import pandas as pd
 import numpy as np
@@ -5,11 +7,47 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse
 import shapefile
 from shapely.geometry import Polygon, MultiPolygon
-from src.inversion_scripts.utils import get_mean_emissions
 
 import warnings
 warnings.filterwarnings("ignore", category=FutureWarning)
 
+def filter_prior_files(filenames, start_date, end_date):
+    """
+    Filter a list of HEMCO diagnostic files based on the specified date range.
+    """
+    # Parse the input dates
+    start_date = datetime.strptime(start_date, "%Y%m%d")
+    end_date = datetime.strptime(end_date, "%Y%m%d") - timedelta(days=1)
+
+    filtered_files = []
+    for file in filenames:
+        # Extract the date part from the filename
+        date_str = file.split(".")[1]
+        file_date = datetime.strptime(date_str, "%Y%m%d%H%M")
+
+        # Check if the file date is within the specified range
+        if start_date <= file_date <= end_date:
+            filtered_files.append(file)
+
+    return filtered_files
+
+def get_mean_emissions(start_date, end_date, prior_cache_path):
+    """
+    Calculate the mean emissions for the specified date range.
+    """
+    # find all prior files in the specified date range
+    prior_files = [
+        f for f in os.listdir(prior_cache_path) if "HEMCO_sa_diagnostics" in f
+    ]
+    prior_files = filter_prior_files(prior_files, str(start_date), str(end_date))
+    hemco_diags = [
+        xr.load_dataset(os.path.join(prior_cache_path, f)) for f in prior_files
+    ]
+
+    # concatenate all datasets and aggregate into the mean prior
+    # emissions for the specified date range
+    prior_ds = xr.concat(hemco_diags, dim="time")
+    return prior_ds.mean(dim=["time"])
 
 def clusters_2d_to_1d(clusters, data, fill_value=0):
     '''
@@ -41,6 +79,9 @@ def clusters_2d_to_1d(clusters, data, fill_value=0):
     # Fill nans that may result from data and clusters being different
     # shapes
     data = data.fillna(fill_value)
+    
+    # aggregate values by cluster number
+    data = data.groupby('clusters').sum()
 
     # Sort
     data = data.sort_values(by='clusters')
@@ -130,7 +171,7 @@ def aggregate_matrix(statevector, emissions, n_elements):
     return W_agg
 
 
-def sectoral_matrix(statevector, emissions, n_elements, include_oh=False):
+def sectoral_matrix(statevector, emissions, n_elements, include_oh=False, include_BCs=False):
     '''
     Group emissions by sector and generate W matrix
     '''
@@ -144,18 +185,48 @@ def sectoral_matrix(statevector, emissions, n_elements, include_oh=False):
         emis = clusters_2d_to_1d(statevector, emis)
 
         W[s] = emis
+    
+    print(f"W shape: {W.values.shape}")
 
     if include_oh:
         W_withOH = pd.DataFrame(0, index=range(n_elements + 2), columns=range(len(sectors) + 2))
         W_withOH.iloc[:n_elements, :len(sectors)] = W # populate with emissions W
 
         # Set the last two diagonal elements to 1 for hemispheric OH (because prior scaling factor is 1)
-        W_withOH.iloc[4111, len(sectors)] = 1  # N. Hemisphere OH
-        W_withOH.iloc[4112, len(sectors)+1] = 1  # S. Hemisphere OH
+        for i in range(0,2):
+            W_withOH.iloc[W.shape[0] + i, W.shape[1] + i] = 1
 
         W_withOH.columns = list(W.columns) + ["NH OH", "SH OH"]
 
         return W_withOH
+    
+    elif include_BCs:
+        # Ensure n_elements matches the number of rows in W
+        if W.shape[0] != n_elements:
+            raise ValueError(f"Mismatch: W has {W.shape[0]} rows but n_elements is {n_elements}")
+
+        # Create W_withBCs with enough rows and columns
+        n_extra = 4  # Number of extra rows/columns for BCs
+        W_withBCs = pd.DataFrame(0, index=range(W.shape[0] + n_extra), columns=range(W.shape[1] + n_extra))
+        
+        print(f"W_withBCs shape: {W_withBCs.shape}")  # Debugging
+        print(f"W shape: {W.shape}")                 # Debugging
+
+        # Populate with emissions W
+        W_withBCs.iloc[:W.shape[0], :W.shape[1]] = W.values  # Use .values for compatibility
+
+        # Set the last four diagonal elements to 1
+        start_index = W.shape[0]  # Start index for the new diagonal elements
+        for i in range(0,4):
+            print(i)
+            W_withBCs.iloc[start_index+i, W.shape[1] + i] = 1  # Ensure we're assigning within bounds
+
+        # Add BC labels to the columns
+        W_withBCs.columns = list(W.columns) + ["BC N", "BC S", "BC E", "BC W"]
+
+        return W_withBCs
+
+            
     else: 
         return W
 
@@ -323,58 +394,55 @@ def plot_correlation(w_matrix, name=None):
 
 if __name__ == "__main__":
 
-    year = 2022
+    year = 2021
     start_date = f"{year}0101"
     end_date = f"{int(year)+1}0101"
-    shapefile_path = "shapefiles/merged.shp" # the merged shapefile is created using make_shapefiles.py
 
-    data_dir = f"/n/holylfs06/LABS/jacob_lab2/Lab/mhe/Global_{year}_annual"
-    # data_dir = f"/n/holylfs05/LABS/jacob_lab/Users/mhe/Global_{year}_burnin"
-    months = [i for i in range(1, 13)]
-    emis_files = [f'{data_dir}/hemco_prior_emis/OutputDir/HEMCO_sa_diagnostics.{year}{m:02d}010000.nc'
-                for m in months] # list of emissions for first day in each month
+    data_dir = f"/n/holylfs06/LABS/jacob_imi_lab/Users/lestrada/multi_year_CONUS/imi_output/CONUS{year}_normal_2600_elements"
+    
     prior_cache_path = f'{data_dir}/hemco_prior_emis/OutputDir/'
     sv_path = f"{data_dir}/StateVector.nc"
     sv = xr.open_dataset(sv_path)
-    sv = sv.to_dataarray('StateVector')
+    sv = sv['StateVector']
     n_elements = int(np.nanmax(sv.values)) # number of emission elements
 
     ds = get_mean_emissions(start_date, end_date, prior_cache_path)
-    ds.to_netcdf(f"{data_dir}/HEMCO_diagnostics.{year}.nc")
+    ds.to_netcdf(f"{data_dir}/HEMCO_diagnostics_prior_mean.{year}.nc")
     # Also check annual mean emissions
     emissions_in_kg_per_s = ds["EmisCH4_Total"] * ds["AREA"]
     total = emissions_in_kg_per_s.sum() * 86400 * 365 * 1e-9
     print(f"Total prior (incl. soil sink): {total.values:.2f} Tg/yr")
 
     # Save annual mean W sectoral matrix
-    include_oh = True
-    w_sectoral = sectoral_matrix(sv, ds, n_elements, include_oh)
+    include_oh = False
+    include_BCs = True
+    w_sectoral = sectoral_matrix(sv, ds, n_elements, include_oh, include_BCs)
     w_total = w_sectoral.to_numpy().sum() * 86400 * 365 * 1e-9
     print(f"Total from sectoral W matrix: {w_total:.2f} Tg/yr") # this should be slightly lower than the total prior from above?
     # w_sectoral.to_csv(f'{data_dir}/w_{year}_annual_sectors.csv', index=False)
 
     # Save annual mean W regional matrix
-    regions = shapefile.Reader(shapefile_path, encoding='windows-1252')
-    unique_regions = np.unique([r.record[1] for r in regions.shapeRecords()])
-    w_regions_mask = pd.DataFrame(columns=unique_regions)
-    w_regional = regional_matrix(sv, ds, n_elements, regions, w_regions_mask, include_oh)
-    w_regional.to_csv(f'{data_dir}/w_{year}_annual_regions.csv', index=False)
-    if include_oh:
-        w_total = w_regional.iloc[:-2,:-2].to_numpy().sum() * 86400 *365 * 1e-9
-    else:
-        w_total = w_regional.to_numpy().sum() * 86400 *365 * 1e-9
-    print(f"Total from regional W matrix: {w_total:.2f} Tg/yr")
+    # regions = shapefile.Reader(shapefile_path, encoding='windows-1252')
+    # unique_regions = np.unique([r.record[1] for r in regions.shapeRecords()])
+    # w_regions_mask = pd.DataFrame(columns=unique_regions)
+    # w_regional = regional_matrix(sv, ds, n_elements, regions, w_regions_mask, include_oh)
+    # w_regional.to_csv(f'{data_dir}/w_{year}_annual_regions.csv', index=False)
+    # if include_oh:
+    #     w_total = w_regional.iloc[:-2,:-2].to_numpy().sum() * 86400 *365 * 1e-9
+    # else:
+    #     w_total = w_regional.to_numpy().sum() * 86400 *365 * 1e-9
+    # print(f"Total from regional W matrix: {w_total:.2f} Tg/yr")
 
     # Construct global emissions and OH aggregate matrix (TODO: bug in aggregate_matrix that inflates values if this is called before regional_matrix)
-    w_aggregate = aggregate_matrix(sv, ds, n_elements)
+    # w_aggregate = aggregate_matrix(sv, ds, n_elements)
 
     # Plot
     plot_correlation(w_sectoral, name='sectoral')
-    plot_correlation(w_regional, name='regional')
-    plot_correlation(w_aggregate, name='aggregate')
+    # plot_correlation(w_regional, name='regional')
+    # plot_correlation(w_aggregate, name='aggregate')
 
     # Print OH statistics
-    xhat_OH, S_post_OH, A_OH = analyze_OH(data_dir)
-    print(f"xhat[OH]: {xhat_OH}")
-    print(f"S_post[OH]: {S_post_OH}")
-    print(f"Trace of A[OH]: {np.trace(A_OH)}")
+    # xhat_OH, S_post_OH, A_OH = analyze_OH(data_dir)
+    # print(f"xhat[OH]: {xhat_OH}")
+    # print(f"S_post[OH]: {S_post_OH}")
+    # print(f"Trace of A[OH]: {np.trace(A_OH)}")
