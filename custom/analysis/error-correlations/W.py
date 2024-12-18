@@ -182,12 +182,10 @@ def sectoral_matrix(statevector, emissions, n_elements, include_oh=False, includ
         emis = emissions['EmisCH4_'+s].squeeze()
         emis *= emissions['AREA']
 
-        emis = clusters_2d_to_1d(statevector, emis)
+        emis = clusters_2d_to_1d(statevector.where(statevector <= n_elements), emis)
 
         W[s] = emis
     
-    print(f"W shape: {W.values.shape}")
-
     if include_oh:
         W_withOH = pd.DataFrame(0, index=range(n_elements + 2), columns=range(len(sectors) + 2))
         W_withOH.iloc[:n_elements, :len(sectors)] = W # populate with emissions W
@@ -310,7 +308,7 @@ def analyze_OH(data_dir):
     return xhat_OH, S_post_OH, A_OH
 
 
-def plot_correlation(w_matrix, name=None):
+def plot_correlation(w_matrix, name=None, include_BCs=False, n_elements=None):
     '''Plot error correlation matrix given W
 
     Args:
@@ -321,10 +319,22 @@ def plot_correlation(w_matrix, name=None):
 
     w = w_matrix.T
     inversion_result = xr.load_dataset(f'{data_dir}/inversion/inversion_result.nc')
-    # Includes emission elements and OH elements
-    xhat_emissions = inversion_result["xhat"]
-    S_post = inversion_result["S_post"]
-    A = inversion_result["A"]
+    if n_elements:
+        # Remove buffer elements
+        if include_BCs:
+            xhat_emissions = np.delete(inversion_result["xhat"].values, np.s_[n_elements:-4], axis=0)
+            S_post = np.delete(np.delete(inversion_result["S_post"].values, np.s_[n_elements:-4], axis=0), np.s_[n_elements:-4], axis=1)
+            A = np.delete(np.delete(inversion_result["A"].values, np.s_[n_elements:-4], axis=0), np.s_[n_elements:-4], axis=1)
+        else:
+            xhat_emissions = np.delete(inversion_result["xhat"].values, np.s_[n_elements:], axis=0)
+            S_post = np.delete(np.delete(inversion_result["S_post"].values, np.s_[n_elements:], axis=0), np.s_[n_elements:], axis=1)
+            A = np.delete(np.delete(inversion_result["A"].values, np.s_[n_elements:], axis=0), np.s_[n_elements:], axis=1)
+            
+    else:
+        # Includes all emission elements and OH/BC elements
+        xhat_emissions = inversion_result["xhat"].values
+        S_post = inversion_result["S_post"].values
+        A = inversion_result["A"].values
 
     _, _, pearson, A_red = source_attribution(w, xhat_emissions, S_post, A)
     cols = pearson.columns.tolist()
@@ -394,7 +404,8 @@ def plot_correlation(w_matrix, name=None):
 
 if __name__ == "__main__":
 
-    year = 2021
+    year = 2019
+    n_elements = 2600 # number of emission elements in ROI
     start_date = f"{year}0101"
     end_date = f"{int(year)+1}0101"
 
@@ -404,7 +415,6 @@ if __name__ == "__main__":
     sv_path = f"{data_dir}/StateVector.nc"
     sv = xr.open_dataset(sv_path)
     sv = sv['StateVector']
-    n_elements = int(np.nanmax(sv.values)) # number of emission elements
 
     ds = get_mean_emissions(start_date, end_date, prior_cache_path)
     ds.to_netcdf(f"{data_dir}/HEMCO_diagnostics_prior_mean.{year}.nc")
@@ -437,7 +447,7 @@ if __name__ == "__main__":
     # w_aggregate = aggregate_matrix(sv, ds, n_elements)
 
     # Plot
-    plot_correlation(w_sectoral, name='sectoral')
+    plot_correlation(w_sectoral, name='sectoral', include_BCs=True, n_elements=n_elements)
     # plot_correlation(w_regional, name='regional')
     # plot_correlation(w_aggregate, name='aggregate')
 
