@@ -87,12 +87,12 @@ ShapeFile: "resources/shapefiles/PermianBasin_Extent_201712.shp"
 ## - PriorErrorBCs is in ppb
 ## - PriorErrorBufferElements is only used if LognormalErrors is true
 LognormalErrors: false
-PriorError: 0.5
-PriorErrorBCs: 10.0
-PriorErrorBufferElements: 0.5
-PriorErrorOH: 0.1
-ObsError: 15
-Gamma: 0.2
+PriorError: [0.5, 0.75, 1.0]
+PriorErrorBCs: [5.0, 10.0, 15.0]
+PriorErrorBufferElements: [0.5]
+PriorErrorOH: [0.1]
+ObsError: [10, 15]
+Gamma: [0.01, 0.1, 0.2, 0.75]
 PrecomputedJacobian: false
 
 ## Grid
@@ -109,17 +109,17 @@ RunSetup: true
 SetupTemplateRundir: false
 SetupSpinupRun: false
 SetupJacobianRuns: false
-SetupInversion: false
-SetupPosteriorRun: true
+SetupInversion: true
+SetupPosteriorRun: false
 
 ## Run modules
 ##   Turn on/off different steps in performing the inversion
 DoHemcoPriorEmis: false
 DoSpinup: false
 DoJacobian: false
-ReDoJacobian: true
+ReDoJacobian: false
 DoInversion: false
-DoPosterior: true
+DoPosterior: false
 
 ## IMI preview
 ##   NOTE: RunSetup must be true to run preview
