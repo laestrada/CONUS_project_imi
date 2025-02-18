@@ -5,6 +5,7 @@ import matplotlib as mpl
 import sys
 import os
 import yaml
+import copy
 import pickle as pickle
 import pandas as pd
 import xesmf as xe
@@ -12,15 +13,21 @@ import cartopy
 import cartopy.crs as ccrs
 import colorcet as cc
 from shapely.geometry.polygon import Polygon
+from shapely.geometry import Point
 import shapely.ops as ops
 from functools import partial
 import pyproj
+import geopandas as gpd
 from datetime import datetime, timedelta
 sys.path.append("../..")
 
 from src.inversion_scripts.utils import plot_field, load_obj, sum_total_emissions, count_obs_in_mask, get_posterior_emissions, get_mean_emissions
 
-def get_my_results(config_pth, num_sv_elements_ROI, custom_mask=None):
+def get_my_results(config_pth, num_sv_elements_ROI, custom_masks=[], lognormal=False):
+    """
+    Return dictionary of results. If multiple masks are specified, 
+    then return list of dictionaries with results corresponding to the mask list
+    """
     if not os.path.exists(config_pth):
         print(f"No data available for {config_pth}")
         return None
@@ -33,10 +40,10 @@ def get_my_results(config_pth, num_sv_elements_ROI, custom_mask=None):
 
     sv = xr.open_dataset(sv_file)
     # use a custom mask
-    if custom_mask:
-        mask = custom_mask
+    if len(custom_masks) > 0:
+        masks = custom_masks
     else:
-        mask = (sv["StateVector"] <= num_sv_elements_ROI)
+        masks = [(sv["StateVector"] <= num_sv_elements_ROI)]
 
     # extract my posterior emissions
     prior_ds = get_mean_emissions(config["StartDate"], config["EndDate"], prior_path)
@@ -45,12 +52,37 @@ def get_my_results(config_pth, num_sv_elements_ROI, custom_mask=None):
     areas = prior_ds["AREA"]
 
     # inversion results
-    inv_result_ens = xr.open_dataset(f"{inversion_path}/inversion_result_ensemble.nc")
-    scale_ds_ens = xr.open_dataset(f"{inversion_path}/gridded_posterior_ensemble.nc")
+    try:
+        inv_result_ens = xr.open_dataset(f"{inversion_path}/inversion_result_ensemble.nc")
+        scale_ds_ens = xr.open_dataset(f"{inversion_path}/gridded_posterior_ensemble.nc")
+    except:
+        print("normal results not present. Trying lognormal.")
+        inv_result_ens = xr.open_dataset(f"{inversion_path}/inversion_result_ln_ensemble.nc")
+        scale_ds_ens = xr.open_dataset(f"{inversion_path}/gridded_posterior_ln_ensemble.nc")
+        
+    Jas = inv_result_ens.Ja_normalized.values
+    # if lognormal is true, add the lognormal inversions to the ensemble
+    if lognormal:
+        ln_inv_pth = inversion_path.replace("normal", "lognormal")
+        if os.path.exists(ln_inv_pth):
+            ln_inv_result_ens = xr.open_dataset(f"{ln_inv_pth}/inversion_result_ln_ensemble.nc").copy()
+            ln_scale_ds_ens = xr.open_dataset(f"{ln_inv_pth}/gridded_posterior_ln_ensemble.nc").copy()
+            Jas = np.concatenate([inv_result_ens.Ja_normalized.values, ln_inv_result_ens.Ja_normalized.values], axis=0)
+            
+            # add ensemble coordinate to datasets
+            if "ensemble" not in ln_scale_ds_ens.coords:
+                scale_ds_ens = scale_ds_ens.assign_coords(ensemble=("ensemble", range(scale_ds_ens.dims["ensemble"])))
+                ln_scale_ds_ens = ln_scale_ds_ens.assign_coords(ensemble=("ensemble", range(ln_scale_ds_ens.dims["ensemble"])))
+            
+            # Update the ensemble indices directly to avoid overlap
+            # Concatenate them along the ensemble dimension
+            ln_scale_ds_ens = ln_scale_ds_ens.assign_coords(ensemble=ln_scale_ds_ens["ensemble"] + scale_ds_ens["ensemble"].max().item() + 1)
+            scale_ds_ens = xr.concat([scale_ds_ens, ln_scale_ds_ens], dim="ensemble")
+
 
     # Filter ensemble members to only members with Ja between 0.5 and 1.5
     include_ens_members = [
-        i for i, Ja in enumerate(inv_result_ens.Ja_normalized)
+        i for i, Ja in enumerate(Jas)
         if 0.5 < Ja < 1.5
     ]
 
@@ -59,36 +91,38 @@ def get_my_results(config_pth, num_sv_elements_ROI, custom_mask=None):
 
     # Posterior emissions
     sectors_dict = {var: [] for var in list(prior_ds.data_vars) if var.startswith("EmisCH4_")}
-
+    sectors_dicts = [copy.deepcopy(sectors_dict) for mask in masks]
     posterior_ds_list = []
 
     for mem in scale_ds_ens.ensemble:
         posterior_ds = get_posterior_emissions(prior_ds, scale_ds_ens.sel(ensemble=mem))
         posterior = posterior_ds["EmisCH4_Total_ExclSoilAbs"]
         posterior_ds_list.append(posterior_ds)
-        for sector in sectors_dict.keys():
-            sectors_dict[sector].append(sum_total_emissions(posterior_ds[sector], areas, mask))
+        for i, mask in enumerate(masks):
+            for sector in sectors_dict.keys():
+                sectors_dicts[i][sector].append(sum_total_emissions(posterior_ds[sector], areas, mask))
 
     combined = xr.concat(posterior_ds_list, dim="ensemble")
     posterior_ds_ens_mean = combined.mean(dim="ensemble")
-
-    total_posterior_ens_mean = np.mean(sectors_dict["EmisCH4_Total_ExclSoilAbs"])
-    total_prior = sum_total_emissions(prior, areas, mask)
-    ens_std = np.std(sectors_dict["EmisCH4_Total_ExclSoilAbs"])
-
-    result_dict = {
-        "statevector": sv,
-        "mask": mask,
-        "scalefactors_ens_mean": scale_ds_ens_mean,
-        "prior_ds": prior_ds,
-        "posterior_ds_ens_mean": posterior_ds_ens_mean,
-        "prior_total": total_prior,
-        "posterior_total_ens_mean": total_posterior_ens_mean,
-        "ens_std": ens_std,
-        "ens_size": len(include_ens_members),
-        "ens_sector_totals": sectors_dict,
-    }
-    return result_dict
+    
+    result_dicts = []
+    for i, mask in enumerate(masks):
+        result_dicts.append({
+            "statevector": sv,
+            "mask": mask,
+            "scalefactors_ens_mean": scale_ds_ens_mean,
+            "prior_ds": prior_ds.copy(),
+            "posterior_ds_ens_mean": posterior_ds_ens_mean,
+            "prior_total": sum_total_emissions(prior, areas, mask),
+            "posterior_total_ens_mean": np.mean(sectors_dicts[i]["EmisCH4_Total_ExclSoilAbs"]),
+            "ens_std": np.std(sectors_dicts[i]["EmisCH4_Total_ExclSoilAbs"]),
+            "ens_size": len(include_ens_members),
+            "ens_sector_totals": sectors_dicts[i],
+        })
+    if len(masks) == 1:
+        return result_dicts[0]
+    else:
+        return result_dicts
 
 
 def get_state_mask(shapefile_path, state_name, ds):
