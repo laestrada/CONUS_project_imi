@@ -195,7 +195,11 @@ def concat_tracers(run_id, gc_date, config, sv_elems, n_elements, baserun=False)
     )
     j_dir = f"{prefix}/{config['RunName']}_{run_id}/OutputDir"
     file_stub = gc_date.strftime("GEOSChem.SpeciesConc.%Y%m%d_0000z.nc4")
-    dsmf = xr.open_dataset("/".join([j_dir, file_stub]), chunks="auto")
+    try:
+        dsmf = xr.open_dataset("/".join([j_dir, file_stub]), chunks="auto")
+    except Exception as e:
+        raise Exception(f"Run id {run_id}. Failed at {gc_date} with error: {e}")
+        
     keepvars = [f"SpeciesConcVV_CH4_{i:04}" for i in sv_elems]
     is_Regional = config["isRegional"]
 
