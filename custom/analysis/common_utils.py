@@ -68,7 +68,6 @@ def get_my_results(config_pth, num_sv_elements_ROI, custom_masks=[], lognormal=F
             ln_inv_result_ens = xr.open_dataset(f"{ln_inv_pth}/inversion_result_ln_ensemble.nc").copy()
             ln_scale_ds_ens = xr.open_dataset(f"{ln_inv_pth}/gridded_posterior_ln_ensemble.nc").copy()
             Jas = np.concatenate([inv_result_ens.Ja_normalized.values, ln_inv_result_ens.Ja_normalized.values], axis=0)
-            
             # add ensemble coordinate to datasets
             if "ensemble" not in ln_scale_ds_ens.coords:
                 scale_ds_ens = scale_ds_ens.assign_coords(ensemble=("ensemble", range(scale_ds_ens.dims["ensemble"])))
@@ -83,11 +82,31 @@ def get_my_results(config_pth, num_sv_elements_ROI, custom_masks=[], lognormal=F
     # Filter ensemble members to only members with Ja between 0.5 and 1.5
     include_ens_members = [
         i for i, Ja in enumerate(Jas)
-        if 0.5 < Ja < 1.5
+        if 0.4 < Ja < 1.6
     ]
+    if lognormal:
+        # calculate number of ln elements
+        ln_elements = list(np.arange(len(Jas) - 6, len(Jas)))
+        print(f"JAs of ln elements: {Jas[ln_elements]}")
+        ln_elements = [i for i in ln_elements if i in include_ens_members]
+        print(f"Number of ln elements: {len(ln_elements)}")
+    else:
+        ln_elements = []
 
+    # weight the lognormal ensemble elements equally to the normal elements
+    # when calculating the mean
+    weights = np.ones(len(include_ens_members))
+    if len(ln_elements) > 0:
+        normal_weight = (1 / (len(include_ens_members) - len(ln_elements))) * 0.5
+        ln_weight = (1 / len(ln_elements)) * 0.5
+        weights[:-len(ln_elements)] *= normal_weight
+        weights[-len(ln_elements):] *= ln_weight
+    else:
+        weights *= 1 / len(include_ens_members)
+    weights_da = xr.DataArray(weights, dims="ensemble")
+    
     scale_ds_ens = scale_ds_ens.sel(ensemble=include_ens_members)
-    scale_ds_ens_mean = scale_ds_ens.mean(dim="ensemble")
+    scale_ds_ens_mean = scale_ds_ens.weighted(weights_da).mean(dim="ensemble")
 
     # Posterior emissions
     sectors_dict = {var: [] for var in list(prior_ds.data_vars) if var.startswith("EmisCH4_")}
@@ -103,7 +122,7 @@ def get_my_results(config_pth, num_sv_elements_ROI, custom_masks=[], lognormal=F
                 sectors_dicts[i][sector].append(sum_total_emissions(posterior_ds[sector], areas, mask))
 
     combined = xr.concat(posterior_ds_list, dim="ensemble")
-    posterior_ds_ens_mean = combined.mean(dim="ensemble")
+    posterior_ds_ens_mean = combined.weighted(weights_da).mean(dim="ensemble")
     
     result_dicts = []
     for i, mask in enumerate(masks):
@@ -114,8 +133,11 @@ def get_my_results(config_pth, num_sv_elements_ROI, custom_masks=[], lognormal=F
             "prior_ds": prior_ds.copy(),
             "posterior_ds_ens_mean": posterior_ds_ens_mean,
             "prior_total": sum_total_emissions(prior, areas, mask),
-            "posterior_total_ens_mean": np.mean(sectors_dicts[i]["EmisCH4_Total_ExclSoilAbs"]),
+            "posterior_total_ens_mean": np.average(sectors_dicts[i]["EmisCH4_Total_ExclSoilAbs"], weights=weights),
             "ens_std": np.std(sectors_dicts[i]["EmisCH4_Total_ExclSoilAbs"]),
+            "ens_min": np.min(sectors_dicts[i]["EmisCH4_Total_ExclSoilAbs"]),
+            "ens_max": np.max(sectors_dicts[i]["EmisCH4_Total_ExclSoilAbs"]),
+            "ens_weights": weights,
             "ens_size": len(include_ens_members),
             "ens_sector_totals": sectors_dicts[i],
         })
