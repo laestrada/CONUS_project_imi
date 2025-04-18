@@ -3,7 +3,6 @@
 
 ## General
 RunName: "CONUS2022_normal_2600_elements"
-isAWS: false
 UseSlurm: true
 SafeMode: false
 S3Upload: false
