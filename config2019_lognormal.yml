@@ -117,7 +117,7 @@ SetupPosteriorRun: true
 ##   Turn on/off different steps in performing the inversion
 DoHemcoPriorEmis: false
 DoSpinup: false
-DoJacobian: false
+DoJacobian: true
 ReDoJacobian: false
 DoInversion: false
 DoPosterior: true

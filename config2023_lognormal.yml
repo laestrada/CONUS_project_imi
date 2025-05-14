@@ -131,11 +131,11 @@ DOFSThreshold: 0
 RequestedCPUs: 32
 RequestedMemory: 40000
 InversionCPUs: 16
-InversionMemory: 1988G
+InversionMemory: 380G
 InversionTime: "2-23:00"
 RequestedTime: "3-0:00"
 # SchedulerPartition: "huce_bigmem,bigmem,bigmem_intermediate"
-SchedulerPartition: "sapphire,seas_compute,huce_cascade,shared"
+SchedulerPartition: "sapphire,seas_compute,huce_cascade,shared,intermediate"
 
 ## Max number of simultaneous Jacobian runs from the job array (-1: no limit)
 MaxSimultaneousRuns: -1
