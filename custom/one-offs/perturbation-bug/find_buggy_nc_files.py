@@ -18,29 +18,30 @@ import glob
 import re
 import xarray as xr
 
-path = "/n/home03/lestrada/imi_lfs/multi_year_CONUS/imi_output/CONUS2022_normal_2600_elements/jacobian_runs/"
-name_prefix = "CONUS2022_normal_2600_elements_"
+path = "/n/home03/lestrada/imi_lfs/multi_year_CONUS/imi_output/CONUS2024_normal_2600_elements/jacobian_runs/"
+name_prefix = "CONUS2024_normal_2600_elements_"
 
 bug_list = []
-for i in range(585):
+for i in range(433, 585):
     dir_num = str(i).zfill(4)
     dir = name_prefix + dir_num
     print(f"Checking {dir}")
     file_path = os.path.join(path, dir, "OutputDir")
     # Define the pattern for matching files with the prefix
-    pattern = "GEOSChem.SpeciesConc.2022*"
+    pattern = "GEOSChem.SpeciesConc.2024*"
     # Use glob to find files matching the general pattern
     all_matching_files = glob.glob(os.path.join(file_path, pattern))
 
     # Filter files based on the next digits being 05 or larger
     filtered_files = [
         file for file in all_matching_files
-        if re.match(r"GEOSChem\.SpeciesConc\.2022(0[5-9]|[1-9][0-9])", file.split('/')[-1])
+        if re.match(r"GEOSChem\.SpeciesConc\.2024(1[0-2])01", file.split('/')[-1])
     ]
     filtered_files.sort()
 
     # Print the list of filtered files
     for file in filtered_files:
+        print("File:", file)
         try:
             ds = xr.open_dataset(file)
             ds.close()

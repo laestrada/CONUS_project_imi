@@ -89,7 +89,8 @@ def get_my_results(config_pth, num_sv_elements_ROI, custom_masks=[], lognormal=F
         ln_elements = list(np.arange(len(Jas) - 6, len(Jas)))
         print(f"JAs of ln elements: {Jas[ln_elements]}")
         ln_elements = [i for i in ln_elements if i in include_ens_members]
-        print(f"Number of ln elements: {len(ln_elements)}")
+        print(f"Number of ens members: {len(include_ens_members)}")
+        print(f"Number of ln ens members: {len(ln_elements)}")
     else:
         ln_elements = []
 
