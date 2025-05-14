@@ -175,7 +175,7 @@ HourlyCH4: true
 
 ## IMI validation
 ## Turn on ObsPack diagnostic in GEOS-Chem?
-DoObsPack: false
+DoObsPack: true
 
 ## Turn on planeflight diagnostic in GEOS-Chem?
 ## For use in comparing GEOS-Chem against planeflight data. The path
