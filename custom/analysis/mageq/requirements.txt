@@ -1,0 +1,9 @@
+xarray
+cartopy
+numpy
+matplotlib
+pandas
+geopandas
+shapely
+pyproj
+fiona
