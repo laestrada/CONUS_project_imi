@@ -32,7 +32,7 @@ def fix_data_converted_files(config_path):
     )
 
     # rename data converted directory
-    old_path_updated = data_converted_path + "_old"
+    old_path_updated = data_converted_path + "_wrong_delta_x"
     os.rename(data_converted_path, old_path_updated)
 
     # create new data converted directory
@@ -47,7 +47,7 @@ def fix_data_converted_files(config_path):
         dat = load_obj(os.path.join(old_path_updated, file))
 
         pert_sfs = np.load(pert_sfs_path)["effective_pert_sf"]
-        scaling_matrix = pert_sfs / (pert_sfs - 1)
+        scaling_matrix = pert_sfs / (pert_sfs + 1.)
 
         if config["OptimizeBCs"]:
             # add four elements for BCs

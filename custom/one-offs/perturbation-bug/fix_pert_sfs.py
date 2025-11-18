@@ -15,7 +15,7 @@ def fix_pert_sfs(config_path):
     )
     perts = np.load(pert_sfs_path)
     perts = dict(perts)
-    perts["effective_pert_sf"] = perts["effective_pert_sf"] - 1.0
+    perts["effective_pert_sf"] = perts["effective_pert_sf"] + 1.0
     np.savez(pert_sfs_path, **perts)
     
     

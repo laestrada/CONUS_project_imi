@@ -50,6 +50,10 @@ if {ReDoJacobian}; then
         ### Run GEOS-Chem in the directory corresponding to the cluster Id
         echo "Re-running jacobian simulation: ${xstr}"
         cd ..
+        # Update start date to use latest restart file
+        new_start=$(ls -1 Restarts/GEOSChem.Restart.*.nc4 | tail -n 1 | grep -o '[0-9]\{8\}')
+        sed -i -e "s/start_date: .*/start_date: [${new_start}, 000000]/" geoschem_config.yml
+        cp OutputDir/GEOSChem.SpeciesConc.${new_start}_0000z.nc4 OutputDir/GEOSChem.SpeciesConc.${new_start}_0000z.nc4.archive
         ./{RunName}_${xstr}.run
         # save the exit code of the jacobian simulation cmd
         retVal=$?

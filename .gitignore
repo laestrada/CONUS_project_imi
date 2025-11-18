@@ -6,9 +6,25 @@ src/inversion_scripts/__pycache__
 src/utilities/__pycache__
 src/notebooks/.ipynb_checkpoints
 custom/analysis/tropomi/
+custom/analysis/mageq/posterior_concentrations/
+custom/analysis/validation/pendergrass2025/
+custom/analysis/states/for_renee/
 __pycache__/
 .ipynb_checkpoints/
 slurm-*.out
 *~
 *.log
 .env
+*.zip
+*.png
+*.csv
+# shapefile files
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.sbn
+*.sbx
+*.xml
+

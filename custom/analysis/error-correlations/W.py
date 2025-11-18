@@ -158,7 +158,7 @@ def aggregate_matrix(statevector, emissions, n_elements):
     emissions_copy = emissions.copy()
 
     # Fill first column with prior emissions
-    emis_copy = emissions_copy['EmisCH4_Total'].squeeze()
+    emis_copy = emissions_copy['EmisCH4_Total_ExclSoilAbs'].squeeze()
     emis_copy *= emissions_copy['AREA']
 
     emis_copy = clusters_2d_to_1d(statevector, emis_copy)
@@ -241,7 +241,7 @@ def regional_matrix(statevector, emissions, n_elements, regions, w_mask, include
             w_mask[shape.record[1]] = grid_shape_overlap(statevector, x, y, shape.record[1])
 
     for r in w_mask.columns:
-        emis = emissions['EmisCH4_Total'].squeeze() * emissions['AREA']
+        emis = emissions['EmisCH4_Total_ExclSoilAbs'].squeeze() * emissions['AREA']
         emis = clusters_2d_to_1d(statevector, emis)
         w_mask[r] *= emis
 
@@ -403,56 +403,55 @@ def plot_correlation(w_matrix, name=None, include_BCs=False, n_elements=None):
     plt.savefig(f'error_corr_plots/error_corr_{year}_{name}.png')
 
 if __name__ == "__main__":
+    for year in np.arange(2019, 2025):
+        n_elements = 2600 # number of emission elements in ROI
+        start_date = f"{year}0101"
+        end_date = f"{int(year)+1}0101"
 
-    year = 2019
-    n_elements = 2600 # number of emission elements in ROI
-    start_date = f"{year}0101"
-    end_date = f"{int(year)+1}0101"
+        data_dir = f"/n/holylfs06/LABS/jacob_imi_lab/Users/lestrada/multi_year_CONUS/imi_output/CONUS{year}_normal_2600_elements"
+        
+        prior_cache_path = f'{data_dir}/hemco_prior_emis/OutputDir/'
+        sv_path = f"{data_dir}/StateVector.nc"
+        sv = xr.open_dataset(sv_path)
+        sv = sv['StateVector']
 
-    data_dir = f"/n/holylfs06/LABS/jacob_imi_lab/Users/lestrada/multi_year_CONUS/imi_output/CONUS{year}_normal_2600_elements"
-    
-    prior_cache_path = f'{data_dir}/hemco_prior_emis/OutputDir/'
-    sv_path = f"{data_dir}/StateVector.nc"
-    sv = xr.open_dataset(sv_path)
-    sv = sv['StateVector']
+        ds = get_mean_emissions(start_date, end_date, prior_cache_path)
+        ds.to_netcdf(f"{data_dir}/HEMCO_diagnostics_prior_mean.{year}.nc")
+        # Also check annual mean emissions
+        emissions_in_kg_per_s = ds["EmisCH4_Total_ExclSoilAbs"] * ds["AREA"]
+        total = emissions_in_kg_per_s.sum() * 86400 * 365 * 1e-9
+        print(f"Total prior (incl. soil sink): {total.values:.2f} Tg/yr")
 
-    ds = get_mean_emissions(start_date, end_date, prior_cache_path)
-    ds.to_netcdf(f"{data_dir}/HEMCO_diagnostics_prior_mean.{year}.nc")
-    # Also check annual mean emissions
-    emissions_in_kg_per_s = ds["EmisCH4_Total"] * ds["AREA"]
-    total = emissions_in_kg_per_s.sum() * 86400 * 365 * 1e-9
-    print(f"Total prior (incl. soil sink): {total.values:.2f} Tg/yr")
+        # Save annual mean W sectoral matrix
+        include_oh = False
+        include_BCs = True
+        w_sectoral = sectoral_matrix(sv, ds, n_elements, include_oh, include_BCs)
+        w_total = w_sectoral.to_numpy().sum() * 86400 * 365 * 1e-9
+        print(f"Total from sectoral W matrix: {w_total:.2f} Tg/yr") # this should be slightly lower than the total prior from above?
+        # w_sectoral.to_csv(f'{data_dir}/w_{year}_annual_sectors.csv', index=False)
 
-    # Save annual mean W sectoral matrix
-    include_oh = False
-    include_BCs = True
-    w_sectoral = sectoral_matrix(sv, ds, n_elements, include_oh, include_BCs)
-    w_total = w_sectoral.to_numpy().sum() * 86400 * 365 * 1e-9
-    print(f"Total from sectoral W matrix: {w_total:.2f} Tg/yr") # this should be slightly lower than the total prior from above?
-    # w_sectoral.to_csv(f'{data_dir}/w_{year}_annual_sectors.csv', index=False)
+        # Save annual mean W regional matrix
+        # regions = shapefile.Reader(shapefile_path, encoding='windows-1252')
+        # unique_regions = np.unique([r.record[1] for r in regions.shapeRecords()])
+        # w_regions_mask = pd.DataFrame(columns=unique_regions)
+        # w_regional = regional_matrix(sv, ds, n_elements, regions, w_regions_mask, include_oh)
+        # w_regional.to_csv(f'{data_dir}/w_{year}_annual_regions.csv', index=False)
+        # if include_oh:
+        #     w_total = w_regional.iloc[:-2,:-2].to_numpy().sum() * 86400 *365 * 1e-9
+        # else:
+        #     w_total = w_regional.to_numpy().sum() * 86400 *365 * 1e-9
+        # print(f"Total from regional W matrix: {w_total:.2f} Tg/yr")
 
-    # Save annual mean W regional matrix
-    # regions = shapefile.Reader(shapefile_path, encoding='windows-1252')
-    # unique_regions = np.unique([r.record[1] for r in regions.shapeRecords()])
-    # w_regions_mask = pd.DataFrame(columns=unique_regions)
-    # w_regional = regional_matrix(sv, ds, n_elements, regions, w_regions_mask, include_oh)
-    # w_regional.to_csv(f'{data_dir}/w_{year}_annual_regions.csv', index=False)
-    # if include_oh:
-    #     w_total = w_regional.iloc[:-2,:-2].to_numpy().sum() * 86400 *365 * 1e-9
-    # else:
-    #     w_total = w_regional.to_numpy().sum() * 86400 *365 * 1e-9
-    # print(f"Total from regional W matrix: {w_total:.2f} Tg/yr")
+        # Construct global emissions and OH aggregate matrix (TODO: bug in aggregate_matrix that inflates values if this is called before regional_matrix)
+        # w_aggregate = aggregate_matrix(sv, ds, n_elements)
 
-    # Construct global emissions and OH aggregate matrix (TODO: bug in aggregate_matrix that inflates values if this is called before regional_matrix)
-    # w_aggregate = aggregate_matrix(sv, ds, n_elements)
+        # Plot
+        plot_correlation(w_sectoral, name='sectoral', include_BCs=True, n_elements=n_elements)
+        # plot_correlation(w_regional, name='regional')
+        # plot_correlation(w_aggregate, name='aggregate')
 
-    # Plot
-    plot_correlation(w_sectoral, name='sectoral', include_BCs=True, n_elements=n_elements)
-    # plot_correlation(w_regional, name='regional')
-    # plot_correlation(w_aggregate, name='aggregate')
-
-    # Print OH statistics
-    # xhat_OH, S_post_OH, A_OH = analyze_OH(data_dir)
-    # print(f"xhat[OH]: {xhat_OH}")
-    # print(f"S_post[OH]: {S_post_OH}")
-    # print(f"Trace of A[OH]: {np.trace(A_OH)}")
+        # Print OH statistics
+        # xhat_OH, S_post_OH, A_OH = analyze_OH(data_dir)
+        # print(f"xhat[OH]: {xhat_OH}")
+        # print(f"S_post[OH]: {S_post_OH}")
+        # print(f"Trace of A[OH]: {np.trace(A_OH)}")
