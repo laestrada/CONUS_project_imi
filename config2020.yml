@@ -105,11 +105,11 @@ Met: "GEOSFP"
 
 ## Setup modules
 ##   Turn on/off different steps in setting up the inversion
-RunSetup: true
+RunSetup: false
 SetupTemplateRundir: false
 SetupSpinupRun: false
 SetupJacobianRuns: false
-SetupInversion: true
+SetupInversion: false
 SetupPosteriorRun: false
 
 ## Run modules
@@ -119,7 +119,7 @@ DoSpinup: false
 DoJacobian: false
 ReDoJacobian: false
 DoInversion: false
-DoPosterior: false
+DoPosterior: true
 
 ## IMI preview
 ##   NOTE: RunSetup must be true to run preview
@@ -132,9 +132,9 @@ RequestedMemory: 40000
 InversionCPUs: 16
 InversionMemory: 1988G
 InversionTime: "2-23:00"
-RequestedTime: "3-0:00"
+RequestedTime: "0-12:00"
 # SchedulerPartition: "huce_bigmem,bigmem,bigmem_intermediate"
-SchedulerPartition: "sapphire,huce_cascade,seas_compute,shared"
+SchedulerPartition: "test,sapphire,huce_cascade,seas_compute,shared"
 #SchedulerPartition: "serial_requeue"
 
 ## Max number of simultaneous Jacobian runs from the job array (-1: no limit)

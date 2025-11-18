@@ -117,7 +117,7 @@ SetupPosteriorRun: true
 DoHemcoPriorEmis: false
 DoSpinup: false
 DoJacobian: false
-ReDoJacobian: true
+ReDoJacobian: false
 DoInversion: false
 DoPosterior: true
 
