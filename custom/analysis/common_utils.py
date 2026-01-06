@@ -33,7 +33,7 @@ from src.inversion_scripts.utils import (
 )
 
 
-def get_my_results(config_pth, num_sv_elements_ROI, custom_masks=[], lognormal=False):
+def get_my_results(config_pth, num_sv_elements_ROI, custom_masks=[], lognormal=False, frac_ONG_da=None):
     """
     Return dictionary of results. If multiple masks are specified,
     then return list of dictionaries with results corresponding to the mask list
@@ -158,12 +158,17 @@ def get_my_results(config_pth, num_sv_elements_ROI, custom_masks=[], lognormal=F
     sectors_dict = {
         var: [] for var in list(prior_ds.data_vars) if var.startswith("EmisCH4_")
     }
+    if frac_ONG_da is not None:
+        sectors_dict["EmisCH4_ONG_up_mid_stream"] = []
+        prior_ds["EmisCH4_ONG_up_mid_stream"] = frac_ONG_da * (prior_ds["EmisCH4_Oil"] + prior_ds["EmisCH4_Gas"])
     sectors_dicts = [copy.deepcopy(sectors_dict) for mask in masks]
     posterior_ds_list = []
 
     for mem in scale_ds_ens.ensemble:
         posterior_ds = get_posterior_emissions(prior_ds, scale_ds_ens.sel(ensemble=mem))
         posterior = posterior_ds["EmisCH4_Total_ExclSoilAbs"]
+        if frac_ONG_da is not None:
+            posterior_ds["EmisCH4_ONG_up_mid_stream"] = frac_ONG_da * (posterior_ds["EmisCH4_Oil"] + posterior_ds["EmisCH4_Gas"])
         posterior_ds_list.append(posterior_ds)
         for i, mask in enumerate(masks):
             for sector in sectors_dict.keys():
