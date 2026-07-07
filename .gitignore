@@ -2,6 +2,10 @@ GEOS-Chem
 GCClassic
 docs/build/
 .DS_STORE
+custom/analysis/validation/obspack_val/*.csv
+src/notebooks/*obspack*.csv
+custom/analysis/GHGIA_analysis/*.pdf
+paper/data/validation/tropomi_superobs.csv
 src/inversion_scripts/__pycache__
 src/utilities/__pycache__
 src/notebooks/.ipynb_checkpoints
@@ -17,7 +21,7 @@ slurm-*.out
 .env
 *.zip
 *.png
-*.csv
+*_old.csv
 # shapefile files
 *.shp
 *.shx

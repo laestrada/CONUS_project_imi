@@ -1,0 +1,393 @@
+﻿Year,Sector,Subsector,Category,Subcategory 1,Subcategory 2,Subcategory 3,Subcategory 4,Data Source,GHG Group,GHG,MT GHG,AR5 GWP100,MT CO2eq (AR5 GWP100),MMT CO2eq (AR5 GWP100),AR4 GWP100,MT CO2eq (AR4 GWP100)
+2017,Agriculture,Field Burning of Agricultural Residues,Barley,,,,,NI by State,CH4,CH4,7.046,28,197.297,0.000,25,176.158
+2018,Agriculture,Field Burning of Agricultural Residues,Barley,,,,,NI by State,CH4,CH4,7.18,28,201.04,0.000,25,179.5
+2019,Agriculture,Field Burning of Agricultural Residues,Barley,,,,,NI by State,CH4,CH4,7.30,28,204.454,0.000,25,182.548
+2020,Agriculture,Field Burning of Agricultural Residues,Barley,,,,,NI by State,CH4,CH4,7.413,28,207.568,0.000,25,185.329
+2017,Agriculture,Field Burning of Agricultural Residues,Dry Beans,,,,,NI by State,CH4,CH4,0.23,28,6.405,0.000,25,5.719
+2018,Agriculture,Field Burning of Agricultural Residues,Dry Beans,,,,,NI by State,CH4,CH4,0.23,28,6.415,0.000,25,5.727
+2019,Agriculture,Field Burning of Agricultural Residues,Dry Beans,,,,,NI by State,CH4,CH4,0.23,28,6.422,0.000,25,5.734
+2020,Agriculture,Field Burning of Agricultural Residues,Dry Beans,,,,,NI by State,CH4,CH4,0.23,28,6.428,0.000,25,5.739
+2017,Agriculture,Field Burning of Agricultural Residues,Grass Hay,,,,,NI by State,CH4,CH4,0.98,28,27.365,0.000,25,24.433
+2018,Agriculture,Field Burning of Agricultural Residues,Grass Hay,,,,,NI by State,CH4,CH4,0.98,28,27.361,0.000,25,24.43
+2019,Agriculture,Field Burning of Agricultural Residues,Grass Hay,,,,,NI by State,CH4,CH4,0.98,28,27.361,0.000,25,24.43
+2020,Agriculture,Field Burning of Agricultural Residues,Grass Hay,,,,,NI by State,CH4,CH4,0.98,28,27.361,0.000,25,24.43
+2017,Agriculture,Field Burning of Agricultural Residues,Legume Hay,,,,,NI by State,CH4,CH4,3.25,28,91.003,0.000,25,81.253
+2018,Agriculture,Field Burning of Agricultural Residues,Legume Hay,,,,,NI by State,CH4,CH4,3.374,28,94.477,0.000,25,84.354
+2019,Agriculture,Field Burning of Agricultural Residues,Legume Hay,,,,,NI by State,CH4,CH4,3.32,28,92.972,0.000,25,83.011
+2020,Agriculture,Field Burning of Agricultural Residues,Legume Hay,,,,,NI by State,CH4,CH4,3.344,28,93.624,0.000,25,83.593
+2017,Agriculture,Field Burning of Agricultural Residues,Maize,,,,,NI by State,CH4,CH4,56.681,28,"1,587.06",0.002,25,"1,417.02"
+2018,Agriculture,Field Burning of Agricultural Residues,Maize,,,,,NI by State,CH4,CH4,56.681,28,"1,587.06",0.002,25,"1,417.02"
+2019,Agriculture,Field Burning of Agricultural Residues,Maize,,,,,NI by State,CH4,CH4,56.681,28,"1,587.06",0.002,25,"1,417.01"
+2020,Agriculture,Field Burning of Agricultural Residues,Maize,,,,,NI by State,CH4,CH4,56.68,28,"1,587.05",0.002,25,"1,417.01"
+2017,Agriculture,Field Burning of Agricultural Residues,Oats,,,,,NI by State,CH4,CH4,0.74,28,20.791,0.000,25,18.563
+2018,Agriculture,Field Burning of Agricultural Residues,Oats,,,,,NI by State,CH4,CH4,0.76,28,21.137,0.000,25,18.872
+2019,Agriculture,Field Burning of Agricultural Residues,Oats,,,,,NI by State,CH4,CH4,0.77,28,21.454,0.000,25,19.156
+2020,Agriculture,Field Burning of Agricultural Residues,Oats,,,,,NI by State,CH4,CH4,0.78,28,21.745,0.000,25,19.415
+2017,Agriculture,Field Burning of Agricultural Residues,Other Small Grains,,,,,NI by State,CH4,CH4,68.60,28,"1,920.74",0.002,25,"1,714.94"
+2018,Agriculture,Field Burning of Agricultural Residues,Other Small Grains,,,,,NI by State,CH4,CH4,70.02,28,"1,960.67",0.002,25,"1,750.60"
+2019,Agriculture,Field Burning of Agricultural Residues,Other Small Grains,,,,,NI by State,CH4,CH4,71.18,28,"1,993.07",0.002,25,"1,779.53"
+2020,Agriculture,Field Burning of Agricultural Residues,Other Small Grains,,,,,NI by State,CH4,CH4,72.12,28,"2,019.36",0.002,25,"1,803.00"
+2017,Agriculture,Field Burning of Agricultural Residues,Potatoes,,,,,NI by State,CH4,CH4,0.52,28,14.57,0.000,25,13.009
+2018,Agriculture,Field Burning of Agricultural Residues,Potatoes,,,,,NI by State,CH4,CH4,0.51,28,14.386,0.000,25,12.844
+2019,Agriculture,Field Burning of Agricultural Residues,Potatoes,,,,,NI by State,CH4,CH4,0.51,28,14.24,0.000,25,12.714
+2020,Agriculture,Field Burning of Agricultural Residues,Potatoes,,,,,NI by State,CH4,CH4,0.50,28,14.124,0.000,25,12.611
+2017,Agriculture,Field Burning of Agricultural Residues,Sorghum,,,,,NI by State,CH4,CH4,4.365,28,122.222,0.000,25,109.126
+2018,Agriculture,Field Burning of Agricultural Residues,Sorghum,,,,,NI by State,CH4,CH4,4.375,28,122.505,0.000,25,109.38
+2019,Agriculture,Field Burning of Agricultural Residues,Sorghum,,,,,NI by State,CH4,CH4,4.381,28,122.656,0.000,25,109.514
+2020,Agriculture,Field Burning of Agricultural Residues,Sorghum,,,,,NI by State,CH4,CH4,4.383,28,122.736,0.000,25,109.585
+2017,Agriculture,Field Burning of Agricultural Residues,Sugarbeets,,,,,NI by State,CH4,CH4,0.30,28,8.446,0.000,25,7.541
+2018,Agriculture,Field Burning of Agricultural Residues,Sugarbeets,,,,,NI by State,CH4,CH4,0.30,28,8.369,0.000,25,7.472
+2019,Agriculture,Field Burning of Agricultural Residues,Sugarbeets,,,,,NI by State,CH4,CH4,0.30,28,8.332,0.000,25,7.44
+2020,Agriculture,Field Burning of Agricultural Residues,Sugarbeets,,,,,NI by State,CH4,CH4,0.30,28,8.315,0.000,25,7.424
+2017,Agriculture,Field Burning of Agricultural Residues,Sunflower,,,,,NI by State,CH4,CH4,0.75,28,20.912,0.000,25,18.671
+2018,Agriculture,Field Burning of Agricultural Residues,Sunflower,,,,,NI by State,CH4,CH4,0.75,28,20.951,0.000,25,18.706
+2019,Agriculture,Field Burning of Agricultural Residues,Sunflower,,,,,NI by State,CH4,CH4,0.75,28,20.959,0.000,25,18.713
+2020,Agriculture,Field Burning of Agricultural Residues,Sunflower,,,,,NI by State,CH4,CH4,0.75,28,20.96,0.000,25,18.714
+2017,Agriculture,Field Burning of Agricultural Residues,Wheat,,,,,NI by State,CH4,CH4,165.35,28,"4,629.79",0.005,25,"4,133.74"
+2018,Agriculture,Field Burning of Agricultural Residues,Wheat,,,,,NI by State,CH4,CH4,165.03,28,"4,620.73",0.005,25,"4,125.65"
+2019,Agriculture,Field Burning of Agricultural Residues,Wheat,,,,,NI by State,CH4,CH4,164.93,28,"4,618.00",0.005,25,"4,123.22"
+2020,Agriculture,Field Burning of Agricultural Residues,Wheat,,,,,NI by State,CH4,CH4,164.90,28,"4,617.18",0.005,25,"4,122.48"
+2017,Agriculture,Livestock Management,Enteric Fermentation,American Bison,,,,NI by State,CH4,CH4,913.90,28,"25,589.22",0.026,25,"22,847.52"
+2018,Agriculture,Livestock Management,Enteric Fermentation,American Bison,,,,NI by State,CH4,CH4,920.28,28,"25,767.81",0.026,25,"23,006.97"
+2019,Agriculture,Livestock Management,Enteric Fermentation,American Bison,,,,NI by State,CH4,CH4,926.66,28,"25,946.39",0.026,25,"23,166.42"
+2020,Agriculture,Livestock Management,Enteric Fermentation,American Bison,,,,NI by State,CH4,CH4,933.04,28,"26,124.98",0.026,25,"23,325.88"
+2017,Agriculture,Livestock Management,Enteric Fermentation,Beef Cattle,,,,NI by State,CH4,CH4,"189,089.79",28,"5,294,514.16",5.295,25,"4,727,244.79"
+2018,Agriculture,Livestock Management,Enteric Fermentation,Beef Cattle,,,,NI by State,CH4,CH4,"187,536.98",28,"5,251,035.35",5.251,25,"4,688,424.42"
+2019,Agriculture,Livestock Management,Enteric Fermentation,Beef Cattle,,,,NI by State,CH4,CH4,"187,242.31",28,"5,242,784.65",5.243,25,"4,681,057.72"
+2020,Agriculture,Livestock Management,Enteric Fermentation,Beef Cattle,,,,NI by State,CH4,CH4,"184,349.86",28,"5,161,796.15",5.162,25,"4,608,746.56"
+2017,Agriculture,Livestock Management,Enteric Fermentation,Dairy Cattle,,,,NI by State,CH4,CH4,"30,127.36",28,"843,566.07",0.844,25,"753,183.99"
+2018,Agriculture,Livestock Management,Enteric Fermentation,Dairy Cattle,,,,NI by State,CH4,CH4,"31,899.20",28,"893,177.72",0.893,25,"797,480.10"
+2019,Agriculture,Livestock Management,Enteric Fermentation,Dairy Cattle,,,,NI by State,CH4,CH4,"34,081.22",28,"954,274.09",0.954,25,"852,030.44"
+2020,Agriculture,Livestock Management,Enteric Fermentation,Dairy Cattle,,,,NI by State,CH4,CH4,"36,283.55",28,"1,015,939.38",1.016,25,"907,088.73"
+2017,Agriculture,Livestock Management,Enteric Fermentation,Goats,,,,NI by State,CH4,CH4,439.82,28,"12,314.99",0.012,25,"10,995.53"
+2018,Agriculture,Livestock Management,Enteric Fermentation,Goats,,,,NI by State,CH4,CH4,465.22,28,"13,026.23",0.013,25,"11,630.57"
+2019,Agriculture,Livestock Management,Enteric Fermentation,Goats,,,,NI by State,CH4,CH4,490.62,28,"13,737.48",0.014,25,"12,265.61"
+2020,Agriculture,Livestock Management,Enteric Fermentation,Goats,,,,NI by State,CH4,CH4,516.03,28,"14,448.72",0.014,25,"12,900.65"
+2017,Agriculture,Livestock Management,Enteric Fermentation,Horses,,,,NI by State,CH4,CH4,"1,756.12",28,"49,171.25",0.049,25,"43,902.90"
+2018,Agriculture,Livestock Management,Enteric Fermentation,Horses,,,,NI by State,CH4,CH4,"1,710.04",28,"47,881.21",0.048,25,"42,751.08"
+2019,Agriculture,Livestock Management,Enteric Fermentation,Horses,,,,NI by State,CH4,CH4,"1,663.97",28,"46,591.17",0.047,25,"41,599.26"
+2020,Agriculture,Livestock Management,Enteric Fermentation,Horses,,,,NI by State,CH4,CH4,"1,617.90",28,"45,301.13",0.045,25,"40,447.44"
+2017,Agriculture,Livestock Management,Enteric Fermentation,Mules and Asses,,,,NI by State,CH4,CH4,59.44,28,"1,664.32",0.002,25,"1,486.00"
+2018,Agriculture,Livestock Management,Enteric Fermentation,Mules and Asses,,,,NI by State,CH4,CH4,59.524,28,"1,666.67",0.002,25,"1,488.10"
+2019,Agriculture,Livestock Management,Enteric Fermentation,Mules and Asses,,,,NI by State,CH4,CH4,59.608,28,"1,669.02",0.002,25,"1,490.20"
+2020,Agriculture,Livestock Management,Enteric Fermentation,Mules and Asses,,,,NI by State,CH4,CH4,59.692,28,"1,671.38",0.002,25,"1,492.30"
+2017,Agriculture,Livestock Management,Enteric Fermentation,Sheep,,,,NI by State,CH4,CH4,"3,780.00",28,"105,840.00",0.106,25,"94,500.00"
+2018,Agriculture,Livestock Management,Enteric Fermentation,Sheep,,,,NI by State,CH4,CH4,"4,005.00",28,"112,140.00",0.112,25,"100,125.00"
+2019,Agriculture,Livestock Management,Enteric Fermentation,Sheep,,,,NI by State,CH4,CH4,"3,780.00",28,"105,840.00",0.106,25,"94,500.00"
+2020,Agriculture,Livestock Management,Enteric Fermentation,Sheep,,,,NI by State,CH4,CH4,"3,825.00",28,"107,100.00",0.107,25,"95,625.00"
+2017,Agriculture,Livestock Management,Enteric Fermentation,Swine,,,,NI by State,CH4,CH4,"1,098.75",28,"30,765.00",0.031,25,"27,468.75"
+2018,Agriculture,Livestock Management,Enteric Fermentation,Swine,,,,NI by State,CH4,CH4,"1,147.50",28,"32,130.00",0.032,25,"28,687.50"
+2019,Agriculture,Livestock Management,Enteric Fermentation,Swine,,,,NI by State,CH4,CH4,"1,173.75",28,"32,865.00",0.033,25,"29,343.75"
+2020,Agriculture,Livestock Management,Enteric Fermentation,Swine,,,,NI by State,CH4,CH4,"1,008.75",28,"28,245.00",0.028,25,"25,218.75"
+2017,Agriculture,Livestock Management,Manure Management,American Bison,,,,NI by State,CH4,CH4,11.502,28,322.053,0.000,25,287.547
+2018,Agriculture,Livestock Management,Manure Management,American Bison,,,,NI by State,CH4,CH4,11.582,28,324.301,0.000,25,289.554
+2019,Agriculture,Livestock Management,Manure Management,American Bison,,,,NI by State,CH4,CH4,11.662,28,326.548,0.000,25,291.561
+2020,Agriculture,Livestock Management,Manure Management,American Bison,,,,NI by State,CH4,CH4,11.743,28,328.796,0.000,25,293.568
+2017,Agriculture,Livestock Management,Manure Management,Beef Cattle,,,,NI by State,CH4,CH4,"3,095.16",28,"86,664.35",0.087,25,"77,378.88"
+2018,Agriculture,Livestock Management,Manure Management,Beef Cattle,,,,NI by State,CH4,CH4,"3,105.29",28,"86,948.19",0.087,25,"77,632.31"
+2019,Agriculture,Livestock Management,Manure Management,Beef Cattle,,,,NI by State,CH4,CH4,"3,149.08",28,"88,174.14",0.088,25,"78,726.91"
+2020,Agriculture,Livestock Management,Manure Management,Beef Cattle,,,,NI by State,CH4,CH4,"3,189.01",28,"89,292.39",0.089,25,"79,725.35"
+2017,Agriculture,Livestock Management,Manure Management,Dairy Cattle,,,,NI by State,CH4,CH4,"16,364.23",28,"458,198.53",0.458,25,"409,105.83"
+2018,Agriculture,Livestock Management,Manure Management,Dairy Cattle,,,,NI by State,CH4,CH4,"18,048.59",28,"505,360.57",0.505,25,"451,214.80"
+2019,Agriculture,Livestock Management,Manure Management,Dairy Cattle,,,,NI by State,CH4,CH4,"19,077.34",28,"534,165.54",0.534,25,"476,933.52"
+2020,Agriculture,Livestock Management,Manure Management,Dairy Cattle,,,,NI by State,CH4,CH4,"20,752.71",28,"581,075.82",0.581,25,"518,817.70"
+2017,Agriculture,Livestock Management,Manure Management,Goats,,,,NI by State,CH4,CH4,6.258,28,175.227,0.000,25,156.453
+2018,Agriculture,Livestock Management,Manure Management,Goats,,,,NI by State,CH4,CH4,6.62,28,185.347,0.000,25,165.489
+2019,Agriculture,Livestock Management,Manure Management,Goats,,,,NI by State,CH4,CH4,6.981,28,195.467,0.000,25,174.524
+2020,Agriculture,Livestock Management,Manure Management,Goats,,,,NI by State,CH4,CH4,7.342,28,205.588,0.000,25,183.56
+2017,Agriculture,Livestock Management,Manure Management,Horses,,,,NI by State,CH4,CH4,109.50,28,"3,065.86",0.003,25,"2,737.38"
+2018,Agriculture,Livestock Management,Manure Management,Horses,,,,NI by State,CH4,CH4,106.62,28,"2,985.43",0.003,25,"2,665.56"
+2019,Agriculture,Livestock Management,Manure Management,Horses,,,,NI by State,CH4,CH4,103.75,28,"2,904.99",0.003,25,"2,593.74"
+2020,Agriculture,Livestock Management,Manure Management,Horses,,,,NI by State,CH4,CH4,100.88,28,"2,824.56",0.003,25,"2,521.93"
+2017,Agriculture,Livestock Management,Manure Management,Mules and Asses,,,,NI by State,CH4,CH4,2.284,28,63.957,0.000,25,57.105
+2018,Agriculture,Livestock Management,Manure Management,Mules and Asses,,,,NI by State,CH4,CH4,2.287,28,64.048,0.000,25,57.185
+2019,Agriculture,Livestock Management,Manure Management,Mules and Asses,,,,NI by State,CH4,CH4,2.291,28,64.138,0.000,25,57.266
+2020,Agriculture,Livestock Management,Manure Management,Mules and Asses,,,,NI by State,CH4,CH4,2.294,28,64.228,0.000,25,57.347
+2017,Agriculture,Livestock Management,Manure Management,Poultry,,,,NI by State,CH4,CH4,"3,970.41",28,"111,171.45",0.111,25,"99,260.22"
+2018,Agriculture,Livestock Management,Manure Management,Poultry,,,,NI by State,CH4,CH4,"4,350.60",28,"121,816.87",0.122,25,"108,765.06"
+2019,Agriculture,Livestock Management,Manure Management,Poultry,,,,NI by State,CH4,CH4,"4,627.00",28,"129,555.92",0.130,25,"115,674.93"
+2020,Agriculture,Livestock Management,Manure Management,Poultry,,,,NI by State,CH4,CH4,"5,002.79",28,"140,078.24",0.140,25,"125,069.85"
+2017,Agriculture,Livestock Management,Manure Management,Sheep,,,,NI by State,CH4,CH4,121.83,28,"3,411.29",0.003,25,"3,045.79"
+2018,Agriculture,Livestock Management,Manure Management,Sheep,,,,NI by State,CH4,CH4,129.08,28,"3,614.34",0.004,25,"3,227.09"
+2019,Agriculture,Livestock Management,Manure Management,Sheep,,,,NI by State,CH4,CH4,121.83,28,"3,411.29",0.003,25,"3,045.79"
+2020,Agriculture,Livestock Management,Manure Management,Sheep,,,,NI by State,CH4,CH4,123.28,28,"3,451.90",0.003,25,"3,082.05"
+2017,Agriculture,Livestock Management,Manure Management,Swine,,,,NI by State,CH4,CH4,"6,004.20",28,"168,117.52",0.168,25,"150,104.93"
+2018,Agriculture,Livestock Management,Manure Management,Swine,,,,NI by State,CH4,CH4,"6,458.28",28,"180,831.82",0.181,25,"161,456.98"
+2019,Agriculture,Livestock Management,Manure Management,Swine,,,,NI by State,CH4,CH4,"6,325.85",28,"177,123.82",0.177,25,"158,146.26"
+2020,Agriculture,Livestock Management,Manure Management,Swine,,,,NI by State,CH4,CH4,"5,784.53",28,"161,966.94",0.162,25,"144,613.34"
+2017,Energy,Coal Mining,Abandoned Coal Mines,Liberated,,,,NI by State,CH4,CH4,"52,137.61",28,"1,459,853.09",1.460,25,"1,303,440.26"
+2018,Energy,Coal Mining,Abandoned Coal Mines,Liberated,,,,NI by State,CH4,CH4,"49,057.32",28,"1,373,604.82",1.374,25,"1,226,432.87"
+2019,Energy,Coal Mining,Abandoned Coal Mines,Liberated,,,,NI by State,CH4,CH4,"46,040.22",28,"1,289,126.12",1.289,25,"1,151,005.46"
+2020,Energy,Coal Mining,Abandoned Coal Mines,Liberated,,,,NI by State,CH4,CH4,"45,808.12",28,"1,282,627.48",1.283,25,"1,145,203.11"
+2017,Energy,Coal Mining,Abandoned Coal Mines,Recovered & Used,,,,NI by State,CH4,CH4,"-14,528.53",28,"-406,798.71",-0.407,25,"-363,213.13"
+2018,Energy,Coal Mining,Abandoned Coal Mines,Recovered & Used,,,,NI by State,CH4,CH4,"-14,449.78",28,"-404,593.79",-0.405,25,"-361,244.46"
+2019,Energy,Coal Mining,Abandoned Coal Mines,Recovered & Used,,,,NI by State,CH4,CH4,"-14,352.20",28,"-401,861.48",-0.402,25,"-358,804.89"
+2020,Energy,Coal Mining,Abandoned Coal Mines,Recovered & Used,,,,NI by State,CH4,CH4,"-14,194.81",28,"-397,454.75",-0.397,25,"-354,870.32"
+2017,Energy,Coal Mining,Post-Mining,Surface,,,,NI by State,CH4,CH4,814.03,28,"22,792.90",0.023,25,"20,350.81"
+2018,Energy,Coal Mining,Post-Mining,Surface,,,,NI by State,CH4,CH4,748.24,28,"20,950.61",0.021,25,"18,705.91"
+2019,Energy,Coal Mining,Post-Mining,Surface,,,,NI by State,CH4,CH4,735.99,28,"20,607.71",0.021,25,"18,399.74"
+2020,Energy,Coal Mining,Post-Mining,Surface,,,,NI by State,CH4,CH4,797.27,28,"22,323.45",0.022,25,"19,931.66"
+2017,Energy,Coal Mining,Post-Mining,Underground,,,,NI by State,CH4,CH4,"13,667.61",28,"382,692.93",0.383,25,"341,690.12"
+2018,Energy,Coal Mining,Post-Mining,Underground,,,,NI by State,CH4,CH4,"12,802.82",28,"358,478.98",0.358,25,"320,070.52"
+2019,Energy,Coal Mining,Post-Mining,Underground,,,,NI by State,CH4,CH4,"11,452.63",28,"320,673.73",0.321,25,"286,315.83"
+2020,Energy,Coal Mining,Post-Mining,Underground,,,,NI by State,CH4,CH4,"7,633.14",28,"213,728.03",0.214,25,"190,828.60"
+2017,Energy,Coal Mining,Surface Mining,,,,,NI by State,CH4,CH4,"3,757.07",28,"105,198.01",0.105,25,"93,926.80"
+2018,Energy,Coal Mining,Surface Mining,,,,,NI by State,CH4,CH4,"3,453.40",28,"96,695.14",0.097,25,"86,334.95"
+2019,Energy,Coal Mining,Surface Mining,,,,,NI by State,CH4,CH4,"3,396.88",28,"95,112.51",0.095,25,"84,921.88"
+2020,Energy,Coal Mining,Surface Mining,,,,,NI by State,CH4,CH4,"3,679.69",28,"103,031.33",0.103,25,"91,992.26"
+2017,Energy,Coal Mining,Underground,Liberated,,,,NI by State,CH4,CH4,"19,124.42",28,"535,483.85",0.535,25,"478,110.58"
+2018,Energy,Coal Mining,Underground,Liberated,,,,NI by State,CH4,CH4,"14,121.39",28,"395,399.03",0.395,25,"353,034.85"
+2019,Energy,Coal Mining,Underground,Liberated,,,,NI by State,CH4,CH4,"17,743.08",28,"496,806.36",0.497,25,"443,577.11"
+2020,Energy,Coal Mining,Underground,Liberated,,,,NI by State,CH4,CH4,"14,651.06",28,"410,229.73",0.410,25,"366,276.55"
+2017,Energy,Coal Mining,Underground,Recovered & Used for Energy,,,,NI by State,CH4,CH4,0.00,28,0,0.000,25,0
+2018,Energy,Coal Mining,Underground,Recovered & Used for Energy,,,,NI by State,CH4,CH4,0.00,28,0,0.000,25,0
+2019,Energy,Coal Mining,Underground,Recovered & Used for Energy,,,,NI by State,CH4,CH4,0.00,28,0,0.000,25,0
+2020,Energy,Coal Mining,Underground,Recovered & Used for Energy,,,,NI by State,CH4,CH4,-190.26,28,"-5,327.28",-0.005,25,"-4,756.50"
+2017,Energy,Electric Power,Electric Power,,,,,FRD (Reg22 + Part98) + EIA,CH4,CH4,"1,784.37",28,"49,962.45",0.050,25,"44,609.33"
+2018,Energy,Electric Power,Electric Power,,,,,FRD (Reg22 + Part98) + EIA,CH4,CH4,"1,633.83",28,"45,747.10",0.046,25,"40,845.62"
+2019,Energy,Electric Power,Electric Power,,,,,FRD (Reg22 + Part98) + EIA,CH4,CH4,"1,717.82",28,"48,099.01",0.048,25,"42,945.54"
+2020,Energy,Electric Power,Electric Power,,,,,FRD (Reg22 + Part98) + EIA,CH4,CH4,"1,542.23",28,"43,182.56",0.043,25,"38,555.86"
+2017,Energy,Natural Gas and Oil Systems,Abandoned Oil and Gas Wells,,,,,NI by State,CH4,CH4,"1,755.03",28,"49,140.76",0.049,25,"43,875.68"
+2018,Energy,Natural Gas and Oil Systems,Abandoned Oil and Gas Wells,,,,,NI by State,CH4,CH4,"1,870.15",28,"52,364.06",0.052,25,"46,753.62"
+2019,Energy,Natural Gas and Oil Systems,Abandoned Oil and Gas Wells,,,,,NI by State,CH4,CH4,"1,978.65",28,"55,402.19",0.055,25,"49,466.24"
+2020,Energy,Natural Gas and Oil Systems,Abandoned Oil and Gas Wells,,,,,NI by State,CH4,CH4,"1,918.56",28,"53,719.60",0.054,25,"47,963.93"
+2017,Energy,Natural Gas and Oil Systems,Acid Gas Removal Units,,,,,FRD (reg7) + ECMC,CH4,CH4,681.27,28,"19,075.53",0.019,25,"17,031.73"
+2018,Energy,Natural Gas and Oil Systems,Acid Gas Removal Units,,,,,FRD (reg7) + ECMC,CH4,CH4,740.04,28,"20,721.23",0.021,25,"18,501.10"
+2019,Energy,Natural Gas and Oil Systems,Acid Gas Removal Units,,,,,FRD (reg7) + ECMC,CH4,CH4,800.10,28,"22,402.80",0.022,25,"20,002.50"
+2020,Energy,Natural Gas and Oil Systems,Acid Gas Removal Units,,,,,FRD (reg7) + ECMC,CH4,CH4,804.65,28,"22,530.17",0.023,25,"20,116.23"
+2017,Energy,Natural Gas and Oil Systems,At or Upstream of Gas Plant,,,,,Division Analysis,CH4,CH4,"745,178.00",28,"20,864,984.00",20.865,25,"18,629,450.00"
+2018,Energy,Natural Gas and Oil Systems,At or Upstream of Gas Plant,,,,,Division Analysis,CH4,CH4,"777,088.00",28,"21,758,464.00",21.758,25,"19,427,200.00"
+2019,Energy,Natural Gas and Oil Systems,At or Upstream of Gas Plant,,,,,Division Analysis,CH4,CH4,"840,150.00",28,"23,524,200.00",23.524,25,"21,003,750.00"
+2020,Energy,Natural Gas and Oil Systems,At or Upstream of Gas Plant,,,,,Division Analysis,CH4,CH4,"844,927.00",28,"23,657,956.00",23.658,25,"21,123,175.00"
+2017,Energy,Natural Gas and Oil Systems,Downstream of Gas Plant,,,,,Division Analysis,CH4,CH4,"152,021.00",28,"4,256,588.00",4.257,25,"3,800,525.00"
+2018,Energy,Natural Gas and Oil Systems,Downstream of Gas Plant,,,,,Division Analysis,CH4,CH4,"165,136.00",28,"4,623,808.00",4.624,25,"4,128,400.00"
+2019,Energy,Natural Gas and Oil Systems,Downstream of Gas Plant,,,,,Division Analysis,CH4,CH4,"178,537.00",28,"4,999,036.00",4.999,25,"4,463,425.00"
+2020,Energy,Natural Gas and Oil Systems,Downstream of Gas Plant,,,,,Division Analysis,CH4,CH4,"179,552.00",28,"5,027,456.00",5.027,25,"4,488,800.00"
+2017,Energy,Natural Gas and Oil Systems,Fugitive,,,,,Division Analysis,CH4,CH4,"20,633.00",28,"577,724.00",0.578,25,"515,825.00"
+2018,Energy,Natural Gas and Oil Systems,Fugitive,,,,,Division Analysis,CH4,CH4,"14,947.00",28,"418,516.00",0.419,25,"373,675.00"
+2019,Energy,Natural Gas and Oil Systems,Fugitive,,,,,Division Analysis,CH4,CH4,"12,526.00",28,"350,728.00",0.351,25,"313,150.00"
+2020,Energy,Natural Gas and Oil Systems,Fugitive,,,,,Division Analysis,CH4,CH4,"11,082.00",28,"310,296.00",0.310,25,"277,050.00"
+2017,Energy,Natural Gas and Oil Systems,Venting and Flaring,,,,,Division Analysis,CH4,CH4,"2,594.00",28,"72,632.00",0.073,25,"64,850.00"
+2018,Energy,Natural Gas and Oil Systems,Venting and Flaring,,,,,Division Analysis,CH4,CH4,"2,646.00",28,"74,088.00",0.074,25,"66,150.00"
+2019,Energy,Natural Gas and Oil Systems,Venting and Flaring,,,,,Division Analysis,CH4,CH4,"2,359.00",28,"66,052.00",0.066,25,"58,975.00"
+2020,Energy,Natural Gas and Oil Systems,Venting and Flaring,,,,,Division Analysis,CH4,CH4,"2,040.00",28,"57,120.00",0.057,25,"51,000.00"
+2017,Energy,RCI,Commercial,Coal,,,,SIT - Stationary Combustion,CH4,CH4,0.08,28,2.244,0.000,25,2.004
+2018,Energy,RCI,Commercial,Coal,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2019,Energy,RCI,Commercial,Coal,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2020,Energy,RCI,Commercial,Coal,,,,SIT - Stationary Combustion,CH4,CH4,0.321,28,8.978,0.000,25,8.016
+2017,Energy,RCI,Commercial,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,265.402,28,"7,431.24",0.007,25,"6,635.04"
+2018,Energy,RCI,Commercial,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,284.098,28,"7,954.73",0.008,25,"7,102.44"
+2019,Energy,RCI,Commercial,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,316.616,28,"8,865.25",0.009,25,"7,915.40"
+2020,Energy,RCI,Commercial,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,290.881,28,"8,144.66",0.008,25,"7,272.01"
+2017,Energy,RCI,Commercial,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2018,Energy,RCI,Commercial,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2019,Energy,RCI,Commercial,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2020,Energy,RCI,Commercial,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2017,Energy,RCI,Commercial,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,151.47,28,"4,241.23",0.004,25,"3,786.81"
+2018,Energy,RCI,Commercial,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,137.42,28,"3,847.88",0.004,25,"3,435.61"
+2019,Energy,RCI,Commercial,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,167.44,28,"4,688.44",0.005,25,"4,186.11"
+2020,Energy,RCI,Commercial,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,149.31,28,"4,180.63",0.004,25,"3,732.70"
+2017,Energy,RCI,Commercial,Wood,,,,SIT - CO2FFC,CH4,CH4,557.775,28,"15,617.71",0.016,25,"13,944.39"
+2018,Energy,RCI,Commercial,Wood,,,,SIT - CO2FFC,CH4,CH4,483.994,28,"13,551.84",0.014,25,"12,099.85"
+2019,Energy,RCI,Commercial,Wood,,,,SIT - CO2FFC,CH4,CH4,547.52,28,"15,330.56",0.015,25,"13,688.00"
+2020,Energy,RCI,Commercial,Wood,,,,SIT - CO2FFC,CH4,CH4,540.114,28,"15,123.18",0.015,25,"13,502.84"
+2017,Energy,RCI,Industrial,Coal,,,,SIT - Stationary Combustion,CH4,CH4,19.112,28,535.146,0.001,25,477.809
+2018,Energy,RCI,Industrial,Coal,,,,SIT - Stationary Combustion,CH4,CH4,37.807,28,"1,058.61",0.001,25,945.183
+2019,Energy,RCI,Industrial,Coal,,,,SIT - Stationary Combustion,CH4,CH4,42.134,28,"1,179.75",0.001,25,"1,053.35"
+2020,Energy,RCI,Industrial,Coal,,,,SIT - Stationary Combustion,CH4,CH4,37.663,28,"1,054.56",0.001,25,941.568
+2017,Energy,RCI,Industrial,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,"17,739.84",28,"496,715.45",0.497,25,"443,495.94"
+2018,Energy,RCI,Industrial,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,"17,911.77",28,"501,529.51",0.502,25,"447,794.21"
+2019,Energy,RCI,Industrial,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,"18,446.81",28,"516,510.57",0.517,25,"461,170.15"
+2020,Energy,RCI,Industrial,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,"21,574.14",28,"604,075.78",0.604,25,"539,353.38"
+2017,Energy,RCI,Industrial,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2018,Energy,RCI,Industrial,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2019,Energy,RCI,Industrial,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2020,Energy,RCI,Industrial,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2017,Energy,RCI,Industrial,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,131.431,28,"3,680.07",0.004,25,"3,285.78"
+2018,Energy,RCI,Industrial,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,148.812,28,"4,166.73",0.004,25,"3,720.29"
+2019,Energy,RCI,Industrial,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,147.456,28,"4,128.76",0.004,25,"3,686.39"
+2020,Energy,RCI,Industrial,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,121.917,28,"3,413.67",0.003,25,"3,047.92"
+2017,Energy,RCI,Industrial,Wood,,,,SIT - Stationary Combustion,CH4,CH4,13.362,28,374.131,0.000,25,334.045
+2018,Energy,RCI,Industrial,Wood,,,,SIT - Stationary Combustion,CH4,CH4,13.305,28,372.535,0.000,25,332.621
+2019,Energy,RCI,Industrial,Wood,,,,SIT - Stationary Combustion,CH4,CH4,13.305,28,372.535,0.000,25,332.621
+2020,Energy,RCI,Industrial,Wood,,,,SIT - Stationary Combustion,CH4,CH4,13.305,28,372.535,0.000,25,332.621
+2017,Energy,RCI,Residential,Coal,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2018,Energy,RCI,Residential,Coal,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2019,Energy,RCI,Residential,Coal,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2020,Energy,RCI,Residential,Coal,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2017,Energy,RCI,Residential,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,596.804,28,"16,710.52",0.017,25,"14,920.11"
+2018,Energy,RCI,Residential,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,651.439,28,"18,240.29",0.018,25,"16,285.97"
+2019,Energy,RCI,Residential,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,731.576,28,"20,484.13",0.020,25,"18,289.40"
+2020,Energy,RCI,Residential,Natural Gas,,,,SIT - Stationary Combustion,CH4,CH4,693.595,28,"19,420.66",0.019,25,"17,339.88"
+2017,Energy,RCI,Residential,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2018,Energy,RCI,Residential,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2019,Energy,RCI,Residential,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2020,Energy,RCI,Residential,Other,,,,SIT - Stationary Combustion,CH4,CH4,0,28,0,0.000,25,0
+2017,Energy,RCI,Residential,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,105.44,28,"2,952.33",0.003,25,"2,636.01"
+2018,Energy,RCI,Residential,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,117.855,28,"3,299.95",0.003,25,"2,946.38"
+2019,Energy,RCI,Residential,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,134.278,28,"3,759.79",0.004,25,"3,356.95"
+2020,Energy,RCI,Residential,Petroleum,,,,SIT - Stationary Combustion,CH4,CH4,122.274,28,"3,423.67",0.003,25,"3,056.85"
+2017,Energy,RCI,Residential,Wood,,,,SIT - Stationary Combustion,CH4,CH4,"3,042.70",28,"85,195.50",0.085,25,"76,067.41"
+2018,Energy,RCI,Residential,Wood,,,,SIT - Stationary Combustion,CH4,CH4,"3,225.30",28,"90,308.35",0.090,25,"80,632.45"
+2019,Energy,RCI,Residential,Wood,,,,SIT - Stationary Combustion,CH4,CH4,"3,792.47",28,"106,189.28",0.106,25,"94,811.86"
+2020,Energy,RCI,Residential,Wood,,,,SIT - Stationary Combustion,CH4,CH4,"3,023.61",28,"84,661.09",0.085,25,"75,590.26"
+2017,Energy,Transportation,Alternative Fuels,Buses,,,,SIT - Mobile Combustion,CH4,CH4,34.68,28,971.044,0.001,25,867.004
+2018,Energy,Transportation,Alternative Fuels,Buses,,,,SIT - Mobile Combustion,CH4,CH4,35.18,28,984.961,0.001,25,879.43
+2019,Energy,Transportation,Alternative Fuels,Buses,,,,SIT - Mobile Combustion,CH4,CH4,36.63,28,"1,025.72",0.001,25,915.82
+2020,Energy,Transportation,Alternative Fuels,Buses,,,,SIT - Mobile Combustion,CH4,CH4,33.92,28,949.789,0.001,25,848.026
+2017,Energy,Transportation,Alternative Fuels,Heavy Duty Vehicles,,,,SIT - Mobile Combustion,CH4,CH4,0.657,28,18.382,0.000,25,16.413
+2018,Energy,Transportation,Alternative Fuels,Heavy Duty Vehicles,,,,SIT - Mobile Combustion,CH4,CH4,0.734,28,20.553,0.000,25,18.351
+2019,Energy,Transportation,Alternative Fuels,Heavy Duty Vehicles,,,,SIT - Mobile Combustion,CH4,CH4,0.8,28,22.399,0.000,25,19.999
+2020,Energy,Transportation,Alternative Fuels,Heavy Duty Vehicles,,,,SIT - Mobile Combustion,CH4,CH4,0.748,28,20.943,0.000,25,18.699
+2017,Energy,Transportation,Alternative Fuels,Light Duty Vehicles,,,,SIT - Mobile Combustion,CH4,CH4,0.29,28,7.991,0.000,25,7.135
+2018,Energy,Transportation,Alternative Fuels,Light Duty Vehicles,,,,SIT - Mobile Combustion,CH4,CH4,0.29,28,8.152,0.000,25,7.279
+2019,Energy,Transportation,Alternative Fuels,Light Duty Vehicles,,,,SIT - Mobile Combustion,CH4,CH4,0.33,28,9.179,0.000,25,8.196
+2020,Energy,Transportation,Alternative Fuels,Light Duty Vehicles,,,,SIT - Mobile Combustion,CH4,CH4,0.29,28,8.07,0.000,25,7.205
+2017,Energy,Transportation,Aviation Gasoline,Aircraft,,,,SIT - Mobile Combustion,CH4,CH4,24.03,28,672.748,0.001,25,600.668
+2018,Energy,Transportation,Aviation Gasoline,Aircraft,,,,SIT - Mobile Combustion,CH4,CH4,28.77,28,805.637,0.001,25,719.318
+2019,Energy,Transportation,Aviation Gasoline,Aircraft,,,,SIT - Mobile Combustion,CH4,CH4,29.66,28,830.553,0.001,25,741.565
+2020,Energy,Transportation,Aviation Gasoline,Aircraft,,,,SIT - Mobile Combustion,CH4,CH4,31.15,28,872.081,0.001,25,778.644
+2017,Energy,Transportation,Diesel/Distillate Fuel,Construction Equipment,,,,SIT - Mobile Combustion,CH4,CH4,220.87,28,"6,184.38",0.006,25,"5,521.77"
+2018,Energy,Transportation,Diesel/Distillate Fuel,Construction Equipment,,,,SIT - Mobile Combustion,CH4,CH4,235.84,28,"6,603.59",0.007,25,"5,896.06"
+2019,Energy,Transportation,Diesel/Distillate Fuel,Construction Equipment,,,,SIT - Mobile Combustion,CH4,CH4,244.56,28,"6,847.61",0.007,25,"6,113.93"
+2020,Energy,Transportation,Diesel/Distillate Fuel,Construction Equipment,,,,SIT - Mobile Combustion,CH4,CH4,226.53,28,"6,342.85",0.006,25,"5,663.26"
+2017,Energy,Transportation,Diesel/Distillate Fuel,Farm Equipment,,,,SIT - Mobile Combustion,CH4,CH4,49.03,28,"1,372.71",0.001,25,"1,225.63"
+2018,Energy,Transportation,Diesel/Distillate Fuel,Farm Equipment,,,,SIT - Mobile Combustion,CH4,CH4,53.46,28,"1,496.90",0.001,25,"1,336.51"
+2019,Energy,Transportation,Diesel/Distillate Fuel,Farm Equipment,,,,SIT - Mobile Combustion,CH4,CH4,60.68,28,"1,698.93",0.002,25,"1,516.91"
+2020,Energy,Transportation,Diesel/Distillate Fuel,Farm Equipment,,,,SIT - Mobile Combustion,CH4,CH4,57.60,28,"1,612.91",0.002,25,"1,440.10"
+2017,Energy,Transportation,Diesel/Distillate Fuel,Heavy-Duty Buses (highway),,,,SIT - Mobile Combustion,CH4,CH4,2.63,28,73.676,0.000,25,65.782
+2018,Energy,Transportation,Diesel/Distillate Fuel,Heavy-Duty Buses (highway),,,,SIT - Mobile Combustion,CH4,CH4,2.94,28,82.342,0.000,25,73.52
+2019,Energy,Transportation,Diesel/Distillate Fuel,Heavy-Duty Buses (highway),,,,SIT - Mobile Combustion,CH4,CH4,3.11,28,86.952,0.000,25,77.636
+2020,Energy,Transportation,Diesel/Distillate Fuel,Heavy-Duty Buses (highway),,,,SIT - Mobile Combustion,CH4,CH4,2.32,28,65.057,0.000,25,58.087
+2017,Energy,Transportation,Diesel/Distillate Fuel,Heavy-Duty Vehicles (highway),,,,SIT - Mobile Combustion,CH4,CH4,33.69,28,943.231,0.001,25,842.17
+2018,Energy,Transportation,Diesel/Distillate Fuel,Heavy-Duty Vehicles (highway),,,,SIT - Mobile Combustion,CH4,CH4,37.37,28,"1,046.32",0.001,25,934.214
+2019,Energy,Transportation,Diesel/Distillate Fuel,Heavy-Duty Vehicles (highway),,,,SIT - Mobile Combustion,CH4,CH4,37.41,28,"1,047.33",0.001,25,935.116
+2020,Energy,Transportation,Diesel/Distillate Fuel,Heavy-Duty Vehicles (highway),,,,SIT - Mobile Combustion,CH4,CH4,34.85,28,975.834,0.001,25,871.281
+2017,Energy,Transportation,Diesel/Distillate Fuel,Light-Duty Trucks (highway),,,,SIT - Mobile Combustion,CH4,CH4,9.03,28,252.839,0.000,25,225.75
+2018,Energy,Transportation,Diesel/Distillate Fuel,Light-Duty Trucks (highway),,,,SIT - Mobile Combustion,CH4,CH4,9.77,28,273.617,0.000,25,244.301
+2019,Energy,Transportation,Diesel/Distillate Fuel,Light-Duty Trucks (highway),,,,SIT - Mobile Combustion,CH4,CH4,8.96,28,250.749,0.000,25,223.883
+2020,Energy,Transportation,Diesel/Distillate Fuel,Light-Duty Trucks (highway),,,,SIT - Mobile Combustion,CH4,CH4,8.70,28,243.621,0.000,25,217.518
+2017,Energy,Transportation,Diesel/Distillate Fuel,Locomotives,,,,SIT - Mobile Combustion,CH4,CH4,56.952,28,"1,594.67",0.002,25,"1,423.81"
+2018,Energy,Transportation,Diesel/Distillate Fuel,Locomotives,,,,SIT - Mobile Combustion,CH4,CH4,47.079,28,"1,318.22",0.001,25,"1,176.98"
+2019,Energy,Transportation,Diesel/Distillate Fuel,Locomotives,,,,SIT - Mobile Combustion,CH4,CH4,50.964,28,"1,427.00",0.001,25,"1,274.11"
+2020,Energy,Transportation,Diesel/Distillate Fuel,Locomotives,,,,SIT - Mobile Combustion,CH4,CH4,48.794,28,"1,366.24",0.001,25,"1,219.86"
+2017,Energy,Transportation,Diesel/Distillate Fuel,Other/HD Utility,,,,SIT - Mobile Combustion,CH4,CH4,25.06,28,701.768,0.001,25,626.578
+2018,Energy,Transportation,Diesel/Distillate Fuel,Other/HD Utility,,,,SIT - Mobile Combustion,CH4,CH4,26.07,28,730.024,0.001,25,651.807
+2019,Energy,Transportation,Diesel/Distillate Fuel,Other/HD Utility,,,,SIT - Mobile Combustion,CH4,CH4,26.68,28,747.071,0.001,25,667.028
+2020,Energy,Transportation,Diesel/Distillate Fuel,Other/HD Utility,,,,SIT - Mobile Combustion,CH4,CH4,24.38,28,682.752,0.001,25,609.6
+2017,Energy,Transportation,Diesel/Distillate Fuel,Passenger Cars (highway),,,,SIT - Mobile Combustion,CH4,CH4,4.465,28,125.028,0.000,25,111.632
+2018,Energy,Transportation,Diesel/Distillate Fuel,Passenger Cars (highway),,,,SIT - Mobile Combustion,CH4,CH4,4.76,28,133.29,0.000,25,119.009
+2019,Energy,Transportation,Diesel/Distillate Fuel,Passenger Cars (highway),,,,SIT - Mobile Combustion,CH4,CH4,4.723,28,132.247,0.000,25,118.078
+2020,Energy,Transportation,Diesel/Distillate Fuel,Passenger Cars (highway),,,,SIT - Mobile Combustion,CH4,CH4,3.678,28,102.971,0.000,25,91.938
+2017,Energy,Transportation,Gasoline,Boats,,,,SIT - Mobile Combustion,CH4,CH4,36.38,28,"1,018.52",0.001,25,909.393
+2018,Energy,Transportation,Gasoline,Boats,,,,SIT - Mobile Combustion,CH4,CH4,32.65,28,914.272,0.001,25,816.315
+2019,Energy,Transportation,Gasoline,Boats,,,,SIT - Mobile Combustion,CH4,CH4,33.49,28,937.829,0.001,25,837.347
+2020,Energy,Transportation,Gasoline,Boats,,,,SIT - Mobile Combustion,CH4,CH4,36.75,28,"1,028.96",0.001,25,918.712
+2017,Energy,Transportation,Gasoline,Construction Equipment,,,,SIT - Mobile Combustion,CH4,CH4,39.97,28,"1,119.18",0.001,25,999.265
+2018,Energy,Transportation,Gasoline,Construction Equipment,,,,SIT - Mobile Combustion,CH4,CH4,41.88,28,"1,172.77",0.001,25,"1,047.11"
+2019,Energy,Transportation,Gasoline,Construction Equipment,,,,SIT - Mobile Combustion,CH4,CH4,42.30,28,"1,184.32",0.001,25,"1,057.43"
+2020,Energy,Transportation,Gasoline,Construction Equipment,,,,SIT - Mobile Combustion,CH4,CH4,42.77,28,"1,197.65",0.001,25,"1,069.33"
+2017,Energy,Transportation,Gasoline,Farm Equipment,,,,SIT - Mobile Combustion,CH4,CH4,7.97,28,223.066,0.000,25,199.166
+2018,Energy,Transportation,Gasoline,Farm Equipment,,,,SIT - Mobile Combustion,CH4,CH4,7.63,28,213.495,0.000,25,190.62
+2019,Energy,Transportation,Gasoline,Farm Equipment,,,,SIT - Mobile Combustion,CH4,CH4,6.19,28,173.441,0.000,25,154.858
+2020,Energy,Transportation,Gasoline,Farm Equipment,,,,SIT - Mobile Combustion,CH4,CH4,6.49,28,181.609,0.000,25,162.151
+2017,Energy,Transportation,Gasoline,Heavy-Duty Vehicles (highway),,,,SIT - Mobile Combustion,CH4,CH4,35.08,28,982.151,0.001,25,876.92
+2018,Energy,Transportation,Gasoline,Heavy-Duty Vehicles (highway),,,,SIT - Mobile Combustion,CH4,CH4,34.18,28,956.888,0.001,25,854.365
+2019,Energy,Transportation,Gasoline,Heavy-Duty Vehicles (highway),,,,SIT - Mobile Combustion,CH4,CH4,35.54,28,995.208,0.001,25,888.578
+2020,Energy,Transportation,Gasoline,Heavy-Duty Vehicles (highway),,,,SIT - Mobile Combustion,CH4,CH4,26.36,28,738.027,0.001,25,658.953
+2017,Energy,Transportation,Gasoline,Light-Duty Trucks (highway),,,,SIT - Mobile Combustion,CH4,CH4,139.696,28,"3,911.50",0.004,25,"3,492.41"
+2018,Energy,Transportation,Gasoline,Light-Duty Trucks (highway),,,,SIT - Mobile Combustion,CH4,CH4,132.378,28,"3,706.57",0.004,25,"3,309.44"
+2019,Energy,Transportation,Gasoline,Light-Duty Trucks (highway),,,,SIT - Mobile Combustion,CH4,CH4,149.271,28,"4,179.58",0.004,25,"3,731.77"
+2020,Energy,Transportation,Gasoline,Light-Duty Trucks (highway),,,,SIT - Mobile Combustion,CH4,CH4,125.981,28,"3,527.47",0.004,25,"3,149.53"
+2017,Energy,Transportation,Gasoline,Motorcycles (highway),,,,SIT - Mobile Combustion,CH4,CH4,3.30,28,92.495,0.000,25,82.585
+2018,Energy,Transportation,Gasoline,Motorcycles (highway),,,,SIT - Mobile Combustion,CH4,CH4,2.91,28,81.337,0.000,25,72.623
+2019,Energy,Transportation,Gasoline,Motorcycles (highway),,,,SIT - Mobile Combustion,CH4,CH4,4.02,28,112.552,0.000,25,100.493
+2020,Energy,Transportation,Gasoline,Motorcycles (highway),,,,SIT - Mobile Combustion,CH4,CH4,2.88,28,80.502,0.000,25,71.877
+2017,Energy,Transportation,Gasoline,Other/HD Utility,,,,SIT - Mobile Combustion,CH4,CH4,197.21,28,"5,521.83",0.006,25,"4,930.20"
+2018,Energy,Transportation,Gasoline,Other/HD Utility,,,,SIT - Mobile Combustion,CH4,CH4,200.11,28,"5,603.14",0.006,25,"5,002.80"
+2019,Energy,Transportation,Gasoline,Other/HD Utility,,,,SIT - Mobile Combustion,CH4,CH4,201.41,28,"5,639.38",0.006,25,"5,035.16"
+2020,Energy,Transportation,Gasoline,Other/HD Utility,,,,SIT - Mobile Combustion,CH4,CH4,185.72,28,"5,200.07",0.005,25,"4,642.92"
+2017,Energy,Transportation,Gasoline,Other/Small Utility,,,,SIT - Mobile Combustion,CH4,CH4,94.39,28,"2,642.91",0.003,25,"2,359.74"
+2018,Energy,Transportation,Gasoline,Other/Small Utility,,,,SIT - Mobile Combustion,CH4,CH4,97.30,28,"2,724.49",0.003,25,"2,432.58"
+2019,Energy,Transportation,Gasoline,Other/Small Utility,,,,SIT - Mobile Combustion,CH4,CH4,98.71,28,"2,763.96",0.003,25,"2,467.83"
+2020,Energy,Transportation,Gasoline,Other/Small Utility,,,,SIT - Mobile Combustion,CH4,CH4,100.22,28,"2,806.21",0.003,25,"2,505.55"
+2017,Energy,Transportation,Gasoline,Other/Snowmobile,,,,SIT - Mobile Combustion,CH4,CH4,0.00,28,0,0.000,25,0
+2018,Energy,Transportation,Gasoline,Other/Snowmobile,,,,SIT - Mobile Combustion,CH4,CH4,0.00,28,0,0.000,25,0
+2019,Energy,Transportation,Gasoline,Other/Snowmobile,,,,SIT - Mobile Combustion,CH4,CH4,0.00,28,0,0.000,25,0
+2020,Energy,Transportation,Gasoline,Other/Snowmobile,,,,SIT - Mobile Combustion,CH4,CH4,0.00,28,0,0.000,25,0
+2017,Energy,Transportation,Gasoline,Passenger Cars (highway),,,,SIT - Mobile Combustion,CH4,CH4,349.082,28,"9,774.31",0.010,25,"8,727.06"
+2018,Energy,Transportation,Gasoline,Passenger Cars (highway),,,,SIT - Mobile Combustion,CH4,CH4,328.09,28,"9,186.52",0.009,25,"8,202.25"
+2019,Energy,Transportation,Gasoline,Passenger Cars (highway),,,,SIT - Mobile Combustion,CH4,CH4,346.616,28,"9,705.24",0.010,25,"8,665.39"
+2020,Energy,Transportation,Gasoline,Passenger Cars (highway),,,,SIT - Mobile Combustion,CH4,CH4,245.254,28,"6,867.11",0.007,25,"6,131.35"
+2017,Energy,Transportation,Jet Fuel,Aircraft,,,,SIT - Mobile Combustion,CH4,CH4,95.07,28,"2,661.96",0.003,25,"2,376.75"
+2018,Energy,Transportation,Jet Fuel,Aircraft,,,,SIT - Mobile Combustion,CH4,CH4,98.10,28,"2,746.65",0.003,25,"2,452.37"
+2019,Energy,Transportation,Jet Fuel,Aircraft,,,,SIT - Mobile Combustion,CH4,CH4,104.18,28,"2,917.12",0.003,25,"2,604.57"
+2020,Energy,Transportation,Jet Fuel,Aircraft,,,,SIT - Mobile Combustion,CH4,CH4,62.29,28,"1,744.20",0.002,25,"1,557.32"
+2017,IPPU,Chemicals,Refineries,,,,,FRD (Reg22 + Part98) + proxy,CH4,CH4,198.58,28,"5,560.24",0.006,25,"4,964.50"
+2018,IPPU,Chemicals,Refineries,,,,,FRD (Reg22 + Part98) + proxy,CH4,CH4,212.90,28,"5,961.20",0.006,25,"5,322.50"
+2019,IPPU,Chemicals,Refineries,,,,,FRD (Reg22 + Part98) + proxy,CH4,CH4,306.41,28,"8,579.48",0.009,25,"7,660.25"
+2020,IPPU,Chemicals,Refineries,,,,,FRD (Reg22 + Part98) + proxy,CH4,CH4,283.02,28,"7,924.56",0.008,25,"7,075.50"
+2017,LULUCF,Forest Land,Forest Land Remaining Forest Land,Forest Fires,,,,"NI by State, scaled",CH4,CH4,"1,363.03",28,"38,164.91",0.038,25,"34,075.81"
+2018,LULUCF,Forest Land,Forest Land Remaining Forest Land,Forest Fires,,,,"NI by State, scaled",CH4,CH4,"19,640.25",28,"549,926.95",0.550,25,"491,006.20"
+2019,LULUCF,Forest Land,Forest Land Remaining Forest Land,Forest Fires,,,,"NI by State, scaled",CH4,CH4,"1,444.15",28,"40,436.26",0.040,25,"36,103.80"
+2020,LULUCF,Forest Land,Forest Land Remaining Forest Land,Forest Fires,,,,"NI by State, scaled",CH4,CH4,"35,527.47",28,"994,769.12",0.995,25,"888,186.71"
+2017,LULUCF,Grassland,Grassland Remaining Grassland,Grassland Fires,,,,"NI by State, scaled",CH4,CH4,167.76,28,"4,697.22",0.005,25,"4,193.95"
+2018,LULUCF,Grassland,Grassland Remaining Grassland,Grassland Fires,,,,"NI by State, scaled",CH4,CH4,138.60,28,"3,880.66",0.004,25,"3,464.87"
+2019,LULUCF,Grassland,Grassland Remaining Grassland,Grassland Fires,,,,"NI by State, scaled",CH4,CH4,128.37,28,"3,594.33",0.004,25,"3,209.23"
+2020,LULUCF,Grassland,Grassland Remaining Grassland,Grassland Fires,,,,"NI by State, scaled",CH4,CH4,146.85,28,"4,111.71",0.004,25,"3,671.17"
+2017,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Other Constructed Waterbodies,Freshwater Pond,Surface,NI by State,CH4,CH4,5.004,28,140.111,0.000,25,125.1
+2018,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Other Constructed Waterbodies,Freshwater Pond,Surface,NI by State,CH4,CH4,3.262,28,91.336,0.000,25,81.55
+2019,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Other Constructed Waterbodies,Freshwater Pond,Surface,NI by State,CH4,CH4,3.262,28,91.336,0.000,25,81.55
+2020,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Other Constructed Waterbodies,Freshwater Pond,Surface,NI by State,CH4,CH4,3.262,28,91.336,0.000,25,81.55
+2017,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Reservoir,Reservoir,Downstream,NI by State,CH4,CH4,0.524,28,14.685,0.000,25,13.111
+2018,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Reservoir,Reservoir,Downstream,NI by State,CH4,CH4,0.524,28,14.685,0.000,25,13.111
+2019,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Reservoir,Reservoir,Downstream,NI by State,CH4,CH4,0.524,28,14.685,0.000,25,13.111
+2020,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Reservoir,Reservoir,Downstream,NI by State,CH4,CH4,0.437,28,12.228,0.000,25,10.918
+2017,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Reservoir,Reservoir,Surface,NI by State,CH4,CH4,5.827,28,163.161,0.000,25,145.68
+2018,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Reservoir,Reservoir,Surface,NI by State,CH4,CH4,5.827,28,163.161,0.000,25,145.68
+2019,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Reservoir,Reservoir,Surface,NI by State,CH4,CH4,5.827,28,163.161,0.000,25,145.68
+2020,LULUCF,Wetlands,Land Converted to Wetlands,Land Converted to Flooded Land,Reservoir,Reservoir,Surface,NI by State,CH4,CH4,4.852,28,135.87,0.000,25,121.312
+2017,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Other Constructed Waterbodies,Freshwater Pond,Surface,NI by State,CH4,CH4,618.66,28,"17,322.37",0.017,25,"15,466.40"
+2018,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Other Constructed Waterbodies,Freshwater Pond,Surface,NI by State,CH4,CH4,620.40,28,"17,371.14",0.017,25,"15,509.95"
+2019,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Other Constructed Waterbodies,Freshwater Pond,Surface,NI by State,CH4,CH4,620.40,28,"17,371.14",0.017,25,"15,509.95"
+2020,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Other Constructed Waterbodies,Freshwater Pond,Surface,NI by State,CH4,CH4,620.40,28,"17,371.14",0.017,25,"15,509.95"
+2017,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Inundation Area,Downstream,NI by State,CH4,CH4,462.98,28,"12,963.40",0.013,25,"11,574.46"
+2018,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Inundation Area,Downstream,NI by State,CH4,CH4,462.98,28,"12,963.40",0.013,25,"11,574.46"
+2019,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Inundation Area,Downstream,NI by State,CH4,CH4,462.98,28,"12,963.40",0.013,25,"11,574.46"
+2020,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Inundation Area,Downstream,NI by State,CH4,CH4,463.03,28,"12,964.97",0.013,25,"11,575.86"
+2017,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Inundation Area,Surface,NI by State,CH4,CH4,373.66,28,"10,462.44",0.010,25,"9,341.47"
+2018,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Inundation Area,Surface,NI by State,CH4,CH4,373.66,28,"10,462.44",0.010,25,"9,341.47"
+2019,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Inundation Area,Surface,NI by State,CH4,CH4,373.66,28,"10,462.44",0.010,25,"9,341.47"
+2020,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Inundation Area,Surface,NI by State,CH4,CH4,373.66,28,"10,462.44",0.010,25,"9,341.47"
+2017,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Reservoir,Downstream,NI by State,CH4,CH4,33.63,28,941.62,0.001,25,840.732
+2018,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Reservoir,Downstream,NI by State,CH4,CH4,33.63,28,941.62,0.001,25,840.732
+2019,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Reservoir,Downstream,NI by State,CH4,CH4,33.63,28,941.62,0.001,25,840.732
+2020,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Reservoir,Downstream,NI by State,CH4,CH4,33.63,28,941.62,0.001,25,840.732
+2017,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Reservoir,Surface,NI by State,CH4,CH4,"5,144.21",28,"144,037.77",0.144,25,"128,605.15"
+2018,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Reservoir,Surface,NI by State,CH4,CH4,"5,144.21",28,"144,037.77",0.144,25,"128,605.15"
+2019,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Reservoir,Surface,NI by State,CH4,CH4,"5,144.21",28,"144,037.77",0.144,25,"128,605.15"
+2020,LULUCF,Wetlands,Wetlands Remaining Wetlands,Flooded Land Remaining Flooded Land,Reservoir,Reservoir,Surface,NI by State,CH4,CH4,"5,144.83",28,"144,055.17",0.144,25,"128,620.68"
+2017,Waste,Anaerobic Digestion at Biogas Facilities,,,,,,NI by State,CH4,CH4,22.30,28,624.4,0.001,25,557.5
+2018,Waste,Anaerobic Digestion at Biogas Facilities,,,,,,NI by State,CH4,CH4,22.43,28,628.04,0.001,25,560.75
+2019,Waste,Anaerobic Digestion at Biogas Facilities,,,,,,NI by State,CH4,CH4,22.18,28,621.04,0.001,25,554.5
+2020,Waste,Anaerobic Digestion at Biogas Facilities,,,,,,NI by State,CH4,CH4,22.18,28,621.04,0.001,25,554.5
+2017,Waste,Composting,,,,,,NI by State,CH4,CH4,583.60,28,"16,340.80",0.016,25,"14,590.00"
+2018,Waste,Composting,,,,,,NI by State,CH4,CH4,"1,076.32",28,"30,136.96",0.030,25,"26,908.00"
+2019,Waste,Composting,,,,,,NI by State,CH4,CH4,"1,622.70",28,"45,435.60",0.045,25,"40,567.50"
+2020,Waste,Composting,,,,,,NI by State,CH4,CH4,"2,171.20",28,"60,793.60",0.061,25,"54,280.00"
+2017,Waste,Landfills,Industrial,,,,,FRD (Reg22 + Part98) + NI + proxy,CH4,CH4,"2,074.71",28,"58,091.88",0.058,25,"51,867.75"
+2018,Waste,Landfills,Industrial,,,,,FRD (Reg22 + Part98) + NI + proxy,CH4,CH4,"2,033.63",28,"56,941.64",0.057,25,"50,840.75"
+2019,Waste,Landfills,Industrial,,,,,FRD (Reg22 + Part98) + NI + proxy,CH4,CH4,"1,993.36",28,"55,814.08",0.056,25,"49,834.00"
+2020,Waste,Landfills,Industrial,,,,,FRD (Reg22 + Part98) + NI + proxy,CH4,CH4,"1,953.89",28,"54,708.92",0.055,25,"48,847.25"
+2017,Waste,Landfills,Municipal,,,,,NI by State,CH4,CH4,"67,562.49",28,"1,891,749.72",1.892,25,"1,689,062.25"
+2018,Waste,Landfills,Municipal,,,,,NI by State,CH4,CH4,"70,131.52",28,"1,963,682.56",1.964,25,"1,753,288.00"
+2019,Waste,Landfills,Municipal,,,,,NI by State,CH4,CH4,"70,606.08",28,"1,976,970.24",1.977,25,"1,765,152.00"
+2020,Waste,Landfills,Municipal,,,,,NI by State,CH4,CH4,"51,589.62",28,"1,444,509.36",1.445,25,"1,289,740.50"
+2017,Waste,Wastewater Treatment and Discharge,Industrial,,,,,NI by State,CH4,CH4,"5,741.08",28,"160,750.24",0.161,25,"143,527.00"
+2018,Waste,Wastewater Treatment and Discharge,Industrial,,,,,NI by State,CH4,CH4,"5,827.18",28,"163,161.04",0.163,25,"145,679.50"
+2019,Waste,Wastewater Treatment and Discharge,Industrial,,,,,NI by State,CH4,CH4,"5,974.85",28,"167,295.80",0.167,25,"149,371.25"
+2020,Waste,Wastewater Treatment and Discharge,Industrial,,,,,NI by State,CH4,CH4,"5,810.98",28,"162,707.44",0.163,25,"145,274.50"
+2017,Waste,Wastewater Treatment and Discharge,Municipal,,,,,NI by State,CH4,CH4,"8,401.03",28,"235,228.84",0.235,25,"210,025.75"
+2018,Waste,Wastewater Treatment and Discharge,Municipal,,,,,NI by State,CH4,CH4,"8,264.66",28,"231,410.48",0.231,25,"206,616.50"
+2019,Waste,Wastewater Treatment and Discharge,Municipal,,,,,NI by State,CH4,CH4,"8,090.40",28,"226,531.20",0.227,25,"202,260.00"
+2020,Waste,Wastewater Treatment and Discharge,Municipal,,,,,NI by State,CH4,CH4,"8,245.58",28,"230,876.24",0.231,25,"206,139.50"
